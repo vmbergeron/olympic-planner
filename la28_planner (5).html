@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bergeron Family Olympic Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF2FA;
+    --surface: #FFFFFF;
+    --border: rgba(0,30,100,0.10);
+    --border-med: rgba(0,30,100,0.18);
+    --text: #08112A;
+    --muted: #3A4A6A;
+    --hint: #6A7A9A;
+    --gold-bg: #E8EEFF;
+    --gold-text: #0A2060;
+    --gold-border: #4466CC;
+    --warn-bg: #FAEAEC;
+    --warn-text: #8B1A28;
+    --info-bg: #E0E8FF;
+    --info-text: #0A2060;
+    --usa-red: #B22234;
+    --usa-red-dark: #8B1A28;
+    --usa-red-light: #FAEAEC;
+    --usa-red-mid: #CC3344;
+    --usa-blue: #3C3B6E;
+    --usa-blue-mid: #1A4FAA;
+    --usa-blue-bright: #2A6DD9;
+    --usa-blue-light: #E0E8FF;
+    --usa-white: #FFFFFF;
+    --usa-star: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 0;
+    border-bottom: 4px solid var(--usa-red);
+    background: var(--usa-blue);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 11px,
+      rgba(255,255,255,0.04) 11px,
+      rgba(255,255,255,0.04) 12px
+    );
+    pointer-events: none;
+  }
+
+  .header-stars {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.05;
+    font-size: 11px;
+    letter-spacing: 8px;
+    line-height: 18px;
+    color: white;
+    padding: 4px 8px;
+    pointer-events: none;
+    overflow: hidden;
+    word-break: break-all;
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 1;
+    padding: 1.4rem 1.5rem 1.1rem;
+  }
+
+  .header-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.1);
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 0.5px solid rgba(255,255,255,0.25);
+  }
+
+  .usa-flag-strip {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .flag-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(255,255,255,0.3);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+  }
+
+  h1 span.red { color: var(--usa-star); }
+
+  .header-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 5px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .slot-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .maddie-slot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-left: 3px solid var(--usa-red);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.88);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .maddie-slot strong { color: var(--usa-star); }
+
+  .slot-name {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.5);
+    margin-right: 2px;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 0;
+    padding: 0 1.5rem;
+    background: var(--usa-blue);
+    border-bottom: 3px solid var(--usa-red);
+  }
+
+  .tab-btn {
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    margin-bottom: -3px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+
+  .tab-btn.active {
+    color: #ffffff;
+    border-bottom-color: var(--usa-red);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ── FILTER ── */
+  .filter-section {
+    padding: 1rem 1.5rem;
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+
+  .sport-pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: opacity 0.12s, transform 0.1s, filter 0.12s;
+    user-select: none;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+
+  .sport-pill:active { transform: scale(0.96); }
+  .sport-pill.off {
+    opacity: 1;
+    filter: grayscale(1);
+    background: var(--bg) !important;
+    color: var(--muted) !important;
+    border-color: var(--border-med) !important;
+  }
+  .sport-pill.on { opacity: 1; filter: none; }
+
+  .all-pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    background: var(--usa-blue);
+    color: white;
+    border: 1.5px solid var(--usa-blue);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.03em;
+    transition: background 0.12s;
+  }
+
+  .all-pill:hover { background: var(--usa-blue-mid); }
+
+  .none-pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    background: none;
+    color: var(--usa-red);
+    border: 1.5px solid var(--usa-red);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.03em;
+    transition: background 0.12s;
+  }
+
+  .none-pill:hover { background: var(--usa-red-light); }
+
+  /* ── SCHEDULE ── */
+  .schedule-wrap { padding: 1rem 1.5rem; }
+
+  .day-block {
+    border: 1px solid var(--border-med);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .day-hdr {
+    padding: 9px 14px;
+    background: var(--usa-blue);
+    border-bottom: 2px solid var(--usa-red);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .day-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.06em;
+    font-size: 15px;
+  }
+
+  .day-meta {
+    font-size: 10px;
+    color: rgba(255,255,255,0.55);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  .conflict-bar {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--usa-red-dark);
+    background: var(--usa-red-light);
+    padding: 5px 14px;
+    border-bottom: 1px solid rgba(178,34,52,0.25);
+    border-left: 3px solid var(--usa-red);
+  }
+
+  .sport-row {
+    padding: 9px 14px;
+    border-bottom: 0.5px solid var(--border);
+    display: grid;
+    grid-template-columns: 112px 1fr auto;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .sport-row:last-child { border-bottom: none; }
+
+  .sport-label-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-top: 1px;
+  }
+
+  .sport-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    width: fit-content;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .venue-name {
+    font-size: 11px;
+    color: var(--hint);
+    line-height: 1.3;
+  }
+
+  .sessions-col { display: flex; flex-direction: column; gap: 6px; }
+  .session-block { }
+
+  .session-time {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--usa-blue-mid);
+    margin-bottom: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .session-events {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .medal-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    background: var(--usa-red-light);
+    color: var(--usa-red-dark);
+    border: 0.5px solid var(--usa-red);
+    padding: 1px 5px;
+    border-radius: 8px;
+    margin-left: 2px;
+    vertical-align: middle;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .new-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    background: var(--info-bg);
+    color: var(--info-text);
+    padding: 1px 5px;
+    border-radius: 8px;
+    margin-left: 2px;
+    vertical-align: middle;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ── TICKET STRATEGY TAB ── */
+  .rec-wrap { padding: 1.25rem 1.5rem; }
+
+  .rec-intro {
+    background: var(--usa-blue-light);
+    border: 1px solid rgba(60,59,110,0.25);
+    border-left: 4px solid var(--usa-blue);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 1.25rem;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .rec-intro strong { color: var(--text); font-weight: 500; }
+
+  .rec-card {
+    background: var(--surface);
+    border: 1px solid var(--border-med);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .rec-card.top {
+    border-color: var(--usa-red);
+    border-width: 1.5px;
+    border-left-width: 4px;
+  }
+
+  .rec-hdr {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--usa-blue-light);
+    border-left: 4px solid var(--usa-blue-mid);
+  }
+
+  .rec-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .rec-num.gold { background: var(--usa-red); color: #ffffff; border: 1px solid var(--usa-red-dark); }
+  .rec-num.silver { background: #E8EEFF; color: var(--usa-blue); border: 1px solid #B0BBDD; }
+  .rec-num.bronze { background: var(--usa-blue-light); color: var(--usa-blue); border: 1px solid var(--usa-blue-mid); }
+
+  .rec-title { font-size: 15px; font-weight: 500; color: var(--text); }
+  .rec-subtitle { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+  .rec-body { padding: 14px 16px; }
+
+  .rec-detail-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    align-items: flex-start;
+  }
+
+  .rec-detail-row:last-child { margin-bottom: 0; }
+
+  .rec-detail-lbl {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--usa-red);
+    min-width: 80px;
+    padding-top: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .rec-detail-val { color: var(--text); line-height: 1.5; flex: 1; }
+
+  .rec-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 0.5px solid var(--border);
+  }
+
+  .rec-tag {
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--muted);
+    border: 0.5px solid var(--border-med);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .rec-tag.highlight {
+    background: var(--usa-red-light);
+    color: var(--usa-red-dark);
+    border-color: var(--usa-red);
+  }
+
+  .section-hdr {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--usa-blue);
+    margin: 1.5rem 0 0.75rem;
+    font-family: 'DM Mono', monospace;
+    padding-left: 10px;
+    border-left: 3px solid var(--usa-red);
+  }
+
+  .strategy-card {
+    background: var(--surface);
+    border: 1px solid var(--border-med);
+    border-radius: 10px;
+    border-top: 3px solid var(--usa-blue);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .strategy-card strong { font-weight: 500; color: var(--text); }
+
+  .ticket-steps { counter-reset: step; list-style: none; }
+
+  .ticket-steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text);
+    align-items: flex-start;
+  }
+
+  .ticket-steps li::before {
+    content: counter(step);
+    background: var(--usa-red);
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .backup-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+
+  /* ── MY SCHEDULE TAB ── */
+  .add-btn {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+    border: 1.5px solid var(--border-med);
+    background: var(--surface);
+    color: var(--muted);
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+    align-self: center;
+    margin-top: 2px;
+  }
+
+  .add-btn:hover {
+    background: var(--usa-blue-light);
+    border-color: var(--usa-blue-mid);
+    color: var(--usa-blue-mid);
+  }
+
+  .add-btn.saved {
+    background: var(--usa-blue-light);
+    color: var(--usa-blue);
+    border-color: var(--usa-blue-mid);
+  }
+
+  .add-btn.saved:hover {
+    background: var(--usa-red-light);
+    color: var(--usa-red-dark);
+    border-color: var(--usa-red);
+  }
+
+  .my-sched-header {
+    padding: 1rem 1.5rem 0.75rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .my-sched-title { font-size: 15px; font-weight: 500; color: var(--text); }
+  .my-sched-meta { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  .my-clear-btn {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    border: 1.5px solid var(--usa-red);
+    background: var(--surface);
+    color: var(--usa-red);
+    transition: background 0.12s;
+  }
+
+  .my-clear-btn:hover { background: var(--usa-red-light); }
+
+  .my-sport-row {
+    padding: 9px 14px;
+    border-bottom: 0.5px solid var(--border);
+    display: grid;
+    grid-template-columns: 112px 1fr auto;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .my-sport-row:last-child { border-bottom: none; }
+
+  .remove-btn {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+    border: 1.5px solid var(--usa-red);
+    background: var(--surface);
+    color: var(--usa-red);
+    transition: background 0.12s;
+    align-self: center;
+    margin-top: 2px;
+  }
+
+  .remove-btn:hover { background: var(--usa-red-light); }
+
+  .sched-summary {
+    margin: 0 1.5rem 1rem;
+    padding: 12px 16px;
+    background: var(--usa-blue);
+    border-radius: 10px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .summ-item { display: flex; flex-direction: column; gap: 2px; }
+  .summ-val { font-size: 22px; font-weight: 500; color: #ffffff; font-family: 'Bebas Neue', sans-serif; line-height: 1; letter-spacing: 0.05em; }
+  .summ-lbl { font-size: 10px; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.08em; font-family: 'DM Mono', monospace; }
+
+  .tab-count {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    background: var(--usa-red);
+    color: white;
+    border-radius: 10px;
+    padding: 1px 6px;
+    margin-left: 4px;
+    font-family: 'DM Mono', monospace;
+    vertical-align: middle;
+  }
+  .tix-btn {
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+    padding: 5px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 1.5px solid var(--border-med);
+    background: var(--surface);
+    color: var(--muted);
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+    white-space: nowrap;
+  }
+  .tix-btn.active-tix {
+    background: var(--usa-blue);
+    color: #fff;
+    border-color: var(--usa-blue);
+  }
+  .c-athletics   { background:#EEF5FF; color:#0C447C; border-color:#85B7EB; }
+  .c-gymnastics  { background:#EAF3DE; color:#27500A; border-color:#97C459; }
+  .c-swimming    { background:#FAECE7; color:#712B13; border-color:#F0997B; }
+  .c-beachvb     { background:#EEEDFE; color:#3C3489; border-color:#AFA9EC; }
+  .c-equestrian  { background:#FAEEDA; color:#633806; border-color:#EF9F27; }
+  .c-waterpolo   { background:#E1F5EE; color:#085041; border-color:#5DCAA5; }
+  .c-basketball  { background:#FFF0F0; color:#7A1A1A; border-color:#F09595; }
+  .c-soccer      { background:#F0FFF4; color:#1A5C2A; border-color:#6ECC88; }
+  .c-volleyball  { background:#FFF8E6; color:#7A5000; border-color:#EFC455; }
+  .c-diving      { background:#E8F0FF; color:#1A3080; border-color:#7AA0E8; }
+  .c-tennis      { background:#F3FEEA; color:#2A5A10; border-color:#84CC4A; }
+  .c-badminton   { background:#FCF0FF; color:#620080; border-color:#CC77F0; }
+  .c-boxing      { background:#FFF0F0; color:#801A1A; border-color:#EE8888; }
+  .c-judo        { background:#F4F0FF; color:#3A1A80; border-color:#9A88EE; }
+  .c-cycling     { background:#EAFFF8; color:#0A5A40; border-color:#44DDA8; }
+  .c-rowing      { background:#E8F8FF; color:#0A3A5A; border-color:#55AADD; }
+  .c-sailing     { background:#EEF8FF; color:#0A4070; border-color:#66BBEE; }
+  .c-archery     { background:#FFF4EE; color:#7A2A0A; border-color:#EE9966; }
+  .c-fencing     { background:#F8F0FF; color:#4A1A70; border-color:#BB88EE; }
+  .c-shooting    { background:#F0F4F0; color:#2A3A2A; border-color:#88AA88; }
+  .c-weightlift  { background:#FFF5E8; color:#7A3800; border-color:#EEB055; }
+  .c-wrestling   { background:#F5F0EE; color:#4A2A1A; border-color:#BBA088; }
+  .c-taekwondo   { background:#FFF0EE; color:#7A2018; border-color:#EE9080; }
+  .c-handball    { background:#EEFFF5; color:#0A5030; border-color:#55CC88; }
+  .c-hockey      { background:#EEF8EE; color:#1A5A1A; border-color:#77CC77; }
+  .c-rugby       { background:#FFF6EE; color:#7A3A0A; border-color:#EEB077; }
+  .c-triathlon   { background:#EEF5FF; color:#1A2A6A; border-color:#77AAEE; }
+  .c-climbing    { background:#FFF4EE; color:#6A2A0A; border-color:#EE9960; }
+  .c-skateboard  { background:#F5F0FF; color:#3A1A60; border-color:#AA88EE; }
+  .c-bmx         { background:#FFF0F8; color:#6A0A4A; border-color:#EE77CC; }
+  .c-golf        { background:#EEFAF0; color:#0A5A20; border-color:#66CC77; }
+  .c-canoe       { background:#E8FFF8; color:#0A4A38; border-color:#44CCAA; }
+  .c-artistic    { background:#FFF8FF; color:#5A1A5A; border-color:#CC88CC; }
+  .c-rhythmic    { background:#FFF0FF; color:#680068; border-color:#EE77EE; }
+  .c-trampoline  { background:#F0FFFF; color:#0A5A5A; border-color:#55CCCC; }
+  .c-modern      { background:#FFF8F0; color:#6A3A0A; border-color:#EEBB77; }
+  .c-surfing     { background:#EAF8FF; color:#0A3A5A; border-color:#55AACC; }
+  .c-openwater   { background:#E8F5FF; color:#0A2A5A; border-color:#66A8EE; }
+  .c-flagfb      { background:#FFF0EE; color:#7A2A18; border-color:#EE9080; }
+  .c-lacrosse    { background:#EEFFF8; color:#0A4A28; border-color:#55CC88; }
+  .c-baseball    { background:#FFF8EE; color:#7A4800; border-color:#EEB866; }
+  .c-softball    { background:#FFF4F8; color:#6A0A3A; border-color:#EE77AA; }
+  .c-cricket     { background:#F8FFF0; color:#2A5A0A; border-color:#88CC44; }
+  .c-squash      { background:#FFF8F4; color:#6A2A0A; border-color:#EEA866; }
+  .c-3x3bball    { background:#FFF0F4; color:#7A0A2A; border-color:#EE7788; }
+  .c-coastrow    { background:#EBF9FF; color:#093A52; border-color:#50BBDD; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <div class="header">
+    <div class="header-stars">★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★</div>
+    <div class="header-inner">
+      <div class="header-eyebrow">
+        <span class="logo">LA28 · 2028</span>
+        <div class="usa-flag-strip">
+          <div class="flag-dot" style="background:#B22234"></div>
+          <div class="flag-dot" style="background:#FFFFFF"></div>
+          <div class="flag-dot" style="background:#3C3B6E"></div>
+        </div>
+      </div>
+      <h1>Bergeron Family <span class="red">Olympic</span> Planner</h1>
+      <div class="header-sub">July 14–30, 2028 · Los Angeles · Victoria · Maddie · Harry · Dad · Andrea · <strong style="color:rgba(255,255,255,0.9)">3 buyers selected 🎉</strong></div>
+      <div class="slot-row">
+        <div class="maddie-slot"><span class="slot-name">Maddie</span> <strong>Apr 12 10:00 AM → Apr 14 10:00 AM PT</strong> · Drop 1 · Day 3</div>
+        <div class="maddie-slot"><span class="slot-name">Dad</span> <strong>Apr 12 10:00 AM → Apr 14 10:00 AM PT</strong> · Same window as Maddie</div>
+        <div class="maddie-slot" style="border-left-color:var(--usa-blue-bright)"><span class="slot-name">Harry</span> <strong>Apr 14 10:00 AM → Apr 16 10:00 AM PT</strong> · Drop 1 · Day 5</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('schedule')">Schedule builder</button>
+    <button class="tab-btn" onclick="switchTab('myschedule')" id="my-tab-btn">My schedule</button>
+    <button class="tab-btn" onclick="switchTab('picks')">Ticket strategy</button>
+    <button class="tab-btn" onclick="switchTab('logistics')">Logistics</button>
+  </div>
+
+  <!-- SCHEDULE TAB -->
+  <div class="tab-content active" id="tab-schedule">
+
+    <div class="filter-section">
+      <div class="filter-row">
+        <span class="filter-label">Sports:</span>
+        <button class="all-pill" onclick="selectAll()">Select all</button>
+        <button class="none-pill" onclick="selectNone()">Clear</button>
+        <span id="selected-count" style="font-size:12px;color:var(--muted);font-family:'DM Mono',monospace;margin-left:4px;"></span>
+      </div>
+      <div class="filter-row" style="margin-top:8px;" id="sport-pills"></div>
+    </div>
+
+    <div class="schedule-wrap" id="schedule-output"></div>
+  </div>
+
+  <!-- MY SCHEDULE TAB -->
+  <div class="tab-content" id="tab-myschedule">
+    <div class="schedule-wrap" id="myschedule-output"></div>
+  </div>
+
+  <!-- PICKS TAB -->
+  <div class="tab-content" id="tab-picks">
+    <div class="rec-wrap">
+
+      <!-- TICKET COUNT SELECTOR -->
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;padding:12px 16px;background:var(--usa-blue-light);border:1px solid var(--usa-blue-mid);border-radius:10px;flex-wrap:wrap;">
+        <div style="font-size:13px;font-weight:500;color:var(--usa-blue);flex:1;min-width:160px;">Tickets per event</div>
+        <div style="font-size:12px;color:var(--muted);font-family:'DM Mono',monospace;flex:1;min-width:200px;">4 people · 5 people · or 6 (Dad's pick)</div>
+        <div style="display:flex;gap:6px;">
+          <button class="tix-btn" id="tix-4" onclick="setTix(4)">4 tickets</button>
+          <button class="tix-btn" id="tix-5" onclick="setTix(5)">5 tickets</button>
+          <button class="tix-btn active-tix" id="tix-6" onclick="setTix(6)">6 tickets ★ Dad's pick</button>
+        </div>
+      </div>
+
+      <!-- SITUATION BRIEF -->
+      <div class="rec-intro" id="situation-brief">
+        <!-- populated by JS -->
+      </div>
+
+      <!-- HOW THE DRAW WORKS -->
+      <div class="section-hdr">How the ticket draw works — three buyers, two slots</div>
+
+      <div class="strategy-card">
+        <strong>Three selected buyers. Two different windows.</strong> Maddie and Dad share the April 12–14 window. Harry opens two days later on April 14–16. Each account is independent and capped at 12 tickets. Combined ceiling: <strong>36 Olympic tickets</strong>. This is genuinely exceptional — most families get one shot, you have three.
+      </div>
+
+      <div class="strategy-card">
+        <strong>What each slot date means.</strong> Drop 1 opened April 9. By April 12 (Maddie + Dad), three days of global shopping have passed — Tier 1 sessions will be depleted in premium categories but plenty remains. By April 14 (Harry), five days have passed — more inventory thinned, but 14 million total tickets means Tier 2 and 3 sessions are still very accessible. Harry's slot is a bonus, not a guarantee of leftovers. He should have a specific, pre-assigned list ready that doesn't duplicate what Maddie and Dad already bought.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Coordinate in two phases.</strong> Phase 1 (April 12, 9:55 AM): Maddie and Dad each open their accounts simultaneously. They've divided the list in advance — Maddie buys her sessions, Dad buys his, no overlap. Phase 2 (April 14, 9:55 AM): Harry opens his account. By now the family knows exactly what Maddie and Dad got and what they didn't. Harry either fills gaps, adds new events, or upgrades to better tier seats for sessions already bought.
+      </div>
+
+      <div class="strategy-card">
+        <strong>30 minutes per cart transaction. Visa only.</strong> Same for all three buyers. Have Visa info saved in each browser. Everyone should be logged in and ready before their respective windows open.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Tickets are purchased by category, seats assigned later.</strong> Pick session + price tier (Cat A/B/C/D). Exact seats assigned closer to Games time. Don't waste time hunting specific tiers — if Cat A is gone, take Cat B and keep moving.
+      </div>
+
+      <!-- THE TICKET MATH -->
+      <div class="section-hdr" id="math-hdr">The math: splitting tickets across Maddie, Dad, and Harry</div>
+
+      <div class="strategy-card" id="math-card">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="strategy-card">
+        <strong>Try to buy each account's sessions in as few transactions as possible.</strong> Each add-to-cart starts a 30-minute clock. Batch the high-demand picks first. All three buyers have 48-hour windows — no need to rush sessions 2 and 3 if session 1 is secure. Harry has the advantage of knowing what Maddie and Dad actually got before his window opens.
+      </div>
+
+      <!-- SESSION DEMAND TIERS -->
+      <div class="section-hdr">Demand reality — April 12 (Maddie + Dad) and April 14 (Harry)</div>
+
+      <div class="strategy-card">
+        <strong>Tier 1 — Maddie + Dad: partially sold out. Harry: more depleted.</strong> Opening/Closing ceremonies, gymnastics team finals and all-arounds, athletics 100m final sessions, relay finals. By April 12, Cat A/B will likely be gone. By April 14 (Harry), Cat C/D may also be thinning. If Harry is targeting any Tier 1 session, he should treat it as a Hail Mary and have a Tier 2 backup assigned and ready.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Tier 2 — Solid for Maddie + Dad. Still accessible for Harry.</strong> Athletics evening finals Jul 22–24, gymnastics apparatus finals, swimming finals (38,000-seat venue — most resilient). These are the primary targets for all three buyers. Harry's April 14 slot is still well-positioned for these.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Tier 3 — Available for everyone throughout Drop 1.</strong> Preliminary and morning sessions, equestrian, rowing, sailing, shooting, cycling road, new Olympic sports. Harry can lean into these confidently if Tier 2 is thinning. Great events at accessible prices.
+      </div>
+
+      <!-- YOUR 3 RECOMMENDED EVENTS -->
+      <div class="section-hdr">Recommended 3 events — with April 12 in mind</div>
+
+      <div class="rec-card top">
+        <div class="rec-hdr">
+          <div class="rec-num gold">1</div>
+          <div>
+            <div class="rec-title">Athletics — Evening Finals (Day 8, 9, or 10)</div>
+            <div class="rec-subtitle">LA Memorial Coliseum · Exposition Park · July 22, 23, or 24</div>
+          </div>
+        </div>
+        <div class="rec-body">
+          <div class="rec-detail-row">
+            <span class="rec-detail-lbl">April 12 outlook</span>
+            <span class="rec-detail-val">The Coliseum holds over 77,000 — the largest athletics venue at any Olympics. Even with 3 days of prior shopping, evening finals sessions across Jul 22–24 should still have inventory, especially in Cat C/D. Day 8 (Jul 22) is the richest: W Long Jump, W 400mH, M 400m, W Heptathlon, W 200m finals — 5 golds in one session. Add it to cart first, but don't burn your whole window if one specific day is gone — any of the three days work.</span>
+          </div>
+          <div class="rec-detail-row">
+            <span class="rec-detail-lbl">Priority order</span>
+            <span class="rec-detail-val">Day 8 (Jul 22) → Day 9 (Jul 23, M 800m/W 1500m/M 4x100m Relay) → Day 10 (Jul 24, final stadium session ever, 6 golds) → Day 7 (Jul 21, W 10,000m/M 110mH/M 200m finals)</span>
+          </div>
+          <div class="rec-tags">
+            <span class="rec-tag highlight">Add to cart first</span>
+            <span class="rec-tag">Tier 2 by Apr 12</span>
+            <span class="rec-tag">Exposition Park zone</span>
+            <span class="rec-tag">77,000-seat venue</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-hdr">
+          <div class="rec-num silver">2</div>
+          <div>
+            <div class="rec-title">Artistic Gymnastics — Apparatus Finals</div>
+            <div class="rec-subtitle">DTLA Arena · DTLA zone · July 21–24</div>
+          </div>
+        </div>
+        <div class="rec-body">
+          <div class="rec-detail-row">
+            <span class="rec-detail-lbl">April 12 outlook</span>
+            <span class="rec-detail-val">Gymnastics team finals (Jul 18–19) and all-arounds (Jul 20–21) are Tier 1 and will be the most depleted by April 12. <strong>Apparatus finals (Jul 21–24) are your better bet</strong> — less famous to casual global fans, more inventory, and arguably more fun to watch live since every routine is a final.</span>
+          </div>
+          <div class="rec-detail-row">
+            <span class="rec-detail-lbl">Priority order</span>
+            <span class="rec-detail-val">Apparatus finals Jul 24 (2 PM, pairs with swimming evening) → Jul 23 → Jul 22 → Mixed Team Final Jul 25 (historic debut, high novelty demand) → W All-Around Jul 21 (check availability)</span>
+          </div>
+          <div class="rec-tags">
+            <span class="rec-tag highlight">Add second</span>
+            <span class="rec-tag">Apparatus &gt; Team finals by Apr 12</span>
+            <span class="rec-tag">DTLA zone</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-hdr">
+          <div class="rec-num bronze">3</div>
+          <div>
+            <div class="rec-title">Swimming — Finals Session</div>
+            <div class="rec-subtitle">SoFi Stadium (2028 Stadium) · Inglewood · July 22–30</div>
+          </div>
+        </div>
+        <div class="rec-body">
+          <div class="rec-detail-row">
+            <span class="rec-detail-lbl">April 12 outlook</span>
+            <span class="rec-detail-val">Your most resilient pick. At 38,000 seats, SoFi has far more inventory than any other venue — even three days in, you should have multiple dates and categories available. Get athletics and gymnastics first, then come back to swimming. You have 48 hours and this one will still be there.</span>
+          </div>
+          <div class="rec-detail-row">
+            <span class="rec-detail-lbl">Priority order</span>
+            <span class="rec-detail-val">Jul 23 finals at 6 PM (6 gold medals) → Jul 22 opening night (4 golds, historic first session) → Jul 24–26 all solid. Avoid Jul 30 — high demand despite big venue, premium priced.</span>
+          </div>
+          <div class="rec-tags">
+            <span class="rec-tag highlight">Add last — most inventory</span>
+            <span class="rec-tag">Tier 2, large venue cushion</span>
+            <span class="rec-tag">Inglewood zone</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRIP STRUCTURE — dynamic -->
+      <div class="section-hdr">Trip scenarios — tailored to your group size</div>
+      <div id="scenarios-output"><!-- populated by JS --></div>
+
+      <!-- IF IT DOESN'T GO TO PLAN -->
+      <div class="section-hdr">If specific picks are sold out on April 12</div>
+
+      <div class="strategy-card">
+        <strong>Don't improvise mid-session.</strong> Maddie and Dad each have 48 hours. Treat the first 30 minutes like a sprint — have the full ranked list ready, check top picks the moment slots open at 10 AM, and execute the backup plan without deliberating. The best remaining inventory moves fast even after Day 3.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Flexibility on date beats flexibility on sport.</strong> If Athletics Day 8 is gone, try Day 9 or Day 10 — same Coliseum, different gold medals, equally great. The worst outcome is buying the wrong sport entirely because you panicked on one sold-out date.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Verified resale opens in 2027.</strong> Official program via AXS, Eventim, Ticketmaster, and Sports Illustrated Tickets. Your safety net if Drop 1 doesn't go perfectly. Do not buy from unofficial sources before launch — LA28 cannot validate those tickets.
+      </div>
+
+      <!-- ZONE + LOGISTICS -->
+      <div class="section-hdr">Zone and logistics reality check</div>
+
+      <div class="strategy-card">
+        <strong>Your three preferred zones are not walkable to each other.</strong> DTLA → Inglewood is ~25–30 min normally; Exposition Park (Coliseum) → Inglewood (SoFi) is ~15 min. Budget 45–60 min between venues on Games days. LA Metro is your friend: the E Line connects DTLA to Exposition Park; the C/K Lines serve Inglewood/SoFi. For any same-day multi-venue day, seriously consider Metro over driving — parking will be $50–100+ per venue and heavily congested.
+      </div>
+
+      <!-- EXPANDED BACKUP EVENTS -->
+      <div class="section-hdr">Highly-rated backup events by zone (if top picks sell out)</div>
+
+      <div class="strategy-card">
+        <strong>Exposition Park zone — adjacent to the Coliseum:</strong><br><br>
+        <strong>Flag Football</strong> (Expo Park Stadium, Jul 15–22) — Olympic debut, massive US crowd energy, very accessible tickets. If NFL players participate, this will be a must-see spectacle.<br>
+        <strong>Lacrosse</strong> (Expo Park Stadium, Jul 21–29) — returns to Olympics for first time since 1908, lower demand, same neighborhood as the Coliseum.<br>
+        <strong>Badminton</strong> (Galen Center, Jul 15–24) — globally one of the most-watched Olympic sports worldwide (massive Asian fanbase), underrated in-person spectacle. Underpriced tickets.
+      </div>
+
+      <div class="strategy-card">
+        <strong>DTLA zone — around DTLA Arena and the Convention Center:</strong><br><br>
+        <strong>Boxing Finals</strong> (DTLA Arena, Jul 22–29) — same building as gymnastics, electric crowd, combat sport finals are consistently among the highest-drama Olympic events.<br>
+        <strong>Judo</strong> (LA Convention Center, Jul 15–23) — IOC ranks judo in the top tier of global Olympic popularity, especially with Asian and European audiences. Very fast-paced finals sessions.<br>
+        <strong>Taekwondo</strong> (LA Convention Center, Jul 26–29) — fast, loud, crowd-pleasing. Medal sessions are stacked with action and usually have available tickets deep into drops.<br>
+        <strong>Wrestling</strong> (LA Convention Center, Jul 24–29) — one of the oldest Olympic sports, finals sessions are intense. Lower demand = better odds of getting tickets.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Inglewood zone — near SoFi:</strong><br><br>
+        <strong>Basketball</strong> (Intuit Dome, Jul 12–30) — among the top-followed sports for American Olympic fans, NBA-caliber athletes, and Intuit Dome is brand new. Semifinals and finals (Jul 26–30) are the premium sessions.<br>
+        <strong>Beach Volleyball</strong> (Alamitos Beach, Long Beach, Jul 15–29) — gymnastics and swimming dominate prime-time, but beach volleyball is a fan-atmosphere event that's genuinely special in person. Sunset sessions at Alamitos Beach are the best live sports experience at any Olympics. Quarterfinals and on (Jul 25–29) are the sessions to get.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Other globally top-rated events worth the trip outside your zones:</strong><br><br>
+        <strong>Diving</strong> (Rose Bowl Aquatics, Pasadena, Jul 16–28) — a quarter of American Olympic fans follow diving, and it's the most visually spectacular aquatic sport to watch live. Synchronized platform finals are breathtaking. Pasadena is ~30 min from DTLA.<br>
+        <strong>Soccer (Football)</strong> — Women's and Men's knockout rounds at Rose Bowl Stadium (Pasadena) are the highest-attendance events at any Olympics globally. Women's finals specifically tend to set viewership records.<br>
+        <strong>Rugby Sevens</strong> (Carson Stadium, Jul 12–22) — fastest-growing Olympic sport, chaotic fun atmosphere, early in the Games so no overlap with your core picks. Carson is ~20 min from Inglewood.<br>
+        <strong>Triathlon</strong> (Venice Beach, Jul 15–20) — morning races on the open ocean at Venice Beach. Free to watch from the beach technically, but ticketed grandstand gives you the finish line atmosphere. Unique LA setting.
+      </div>
+
+    </div>
+  </div>
+  <!-- LOGISTICS TAB -->
+  <div class="tab-content" id="tab-logistics">
+    <div class="rec-wrap">
+
+      <div class="rec-intro">
+        <strong>Bergeron family logistics brief.</strong> Your three core venues — LA Memorial Coliseum (Exposition Park), DTLA Arena (DTLA), and SoFi Stadium (Inglewood) — are spread across three different zones, 15–30 minutes apart in normal traffic. During the Games, plan for 45–75 minutes between venues on event days. Here's how to get around without losing your mind.
+      </div>
+
+      <!-- WHERE TO STAY -->
+      <div class="section-hdr">Where to stay — Marriott Bonvoy picks for the family</div>
+
+      <div class="strategy-card">
+        <strong>🥇 Top pick: The Ritz-Carlton, Los Angeles</strong> — 900 W Olympic Blvd, DTLA<br><br>
+        Located in the same 54-story tower as the JW Marriott at L.A. LIVE, with panoramic skyline views, a Club Lounge with curated culinary presentations, and a full Ritz-Carlton spa experience. DTLA Arena (gymnastics) is a 5-minute walk. The LA Convention Center and Peacock Theater are right there too. Full Bonvoy elite recognition. This is the best combination of luxury and Olympic venue proximity available in any Marriott property in LA.<br><br>
+        The tradeoff is the same as the JW: DTLA in July is hot and congested on event nights. The Coliseum is 15 min on the E Line; Inglewood is a K Line transfer (~30 min). Manageable — but plan transit carefully on double-event days.
+      </div>
+
+      <div class="strategy-card">
+        <strong>🥈 Runner-up: JW Marriott Los Angeles L.A. LIVE</strong> — 900 W Olympic Blvd, DTLA<br><br>
+        Shares the L.A. LIVE tower with the Ritz-Carlton, with a large rooftop pool deck, Executive Lounge access for Platinum/Titanium/Ambassador Elite members, and walking distance to Crypto.com Arena, Peacock Theater, and the GRAMMY Museum. Essentially the same location as the Ritz at a slightly lower price point — still luxury, still Bonvoy elite perks, still steps from the gymnastics venue.<br><br>
+        If the family wants the DTLA base without the full Ritz price tag, this is the play. Same building, same Olympic proximity, same transit connections.
+      </div>
+
+      <div class="strategy-card">
+        <strong>🥉 Best balance pick: W Los Angeles — West Beverly Hills</strong> — 930 Hilgard Ave, Westwood<br><br>
+        Located in Westwood steps from UCLA, minutes from Rodeo Drive, Santa Monica beaches, and West LA museums — with personalized service, poolside cabanas, a heated outdoor pool, and elevated Baja Californian-inspired dining. Bonvoy points and elite recognition apply.<br><br>
+        Westwood puts you between everything: ~15 min Uber to Santa Monica/Venice, ~20 min to DTLA, ~25 min to Inglewood. The new D Line extension runs through nearby Century City toward DTLA, which will be operational by 2028. This is the pick if the family wants luxury, a calmer neighborhood than DTLA, and flexibility across all three venue zones without being locked to one. The vibe is more "LA glamour retreat" than "sports hotel" — great for recovery days between events.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Book now — seriously.</strong> The Ritz-Carlton and JW Marriott DTLA will be the most in-demand hotel complex in the city during the Games — they're literally adjacent to Olympic venues. <strong>Book before early 2027 at the latest.</strong> Dad's Bonvoy elite status helps with upgrades and lounge access, but not with availability once rooms are gone. These will sell out. The W Westwood has a bit more runway but will also price up significantly closer to 2028.
+      </div>
+
+      <!-- PUBLIC TRANSIT -->
+      <div class="section-hdr">Public transit — your best friend for Games days</div>
+
+      <div class="strategy-card">
+        <strong>LA28 is officially a "transit-first" Games.</strong> Metro is doubling its bus fleet and adding 2,700 buses specifically for the Olympics. Parking near venues will be severely limited, expensive ($60–100+/day), and subject to security restrictions. On event days, Metro will almost certainly be faster and less stressful than driving, especially for the Jul 22–24 window when all three of your venues are simultaneously active.<br><br>
+        Get a <strong>TAP card</strong> (LA Metro's transit card) before or on arrival. Fares are flat per ride — preloading a weekly pass will save money across the trip.
+      </div>
+
+      <div class="strategy-card">
+        <strong>E Line (Expo Line) — your most useful rail line.</strong> Runs from Santa Monica through Culver City, through USC/Exposition Park, and into DTLA (7th St/Metro Center). Direct service to both Exposition Park (Coliseum, Flag Football, Badminton) and DTLA Arena — your two non-Inglewood venues. If you're staying in Santa Monica, this is your primary line. Ride time Santa Monica → Exposition Park: ~35 min. Santa Monica → DTLA: ~50 min.
+      </div>
+
+      <div class="strategy-card">
+        <strong>K Line (Crenshaw Line) + Inglewood Transit Connector — key for SoFi and Intuit Dome.</strong> The K Line connects the Crenshaw district and Inglewood, and will link directly to the Inglewood Transit Connector (ITC) — a new automated people mover built specifically to shuttle spectators between the K Line and SoFi Stadium (Swimming) and Intuit Dome (Basketball). Transfer from the E Line to K Line at Crenshaw/Expo station. Ride time DTLA → Inglewood: ~30 min by rail. Expect crowds — arrive at least 90 min before events at SoFi.
+      </div>
+
+      <div class="strategy-card">
+        <strong>A Line (Blue Line) — for Long Beach events.</strong> If you add Beach Volleyball (Alamitos Beach), Water Polo, or Rowing, the A Line runs from DTLA to Downtown Long Beach (~50 min). The Hyatt Centric in Long Beach sits on the A Line and makes a great base for a Long Beach event day.
+      </div>
+
+      <!-- DRIVING & PARKING -->
+      <div class="section-hdr">Driving and parking — when it makes sense</div>
+
+      <div class="strategy-card">
+        <strong>For same-day multi-venue moves, driving is risky.</strong> The window between Gymnastics apparatus finals (~2 PM at DTLA Arena) and Swimming finals (6 PM at SoFi) is about 4 hours. Under normal conditions that's plenty. On a packed Games day in July, surface streets and freeways near both venues will be brutal. Metro is genuinely the better call for that specific transition — E Line to K Line, ~45 min, no parking stress.<br><br>
+        <strong>When driving does make sense:</strong> Early morning sessions when traffic is light, venues outside the core zones (Santa Anita for Equestrian, Rose Bowl for Diving), or day trips that don't involve back-to-back venue switches.
+      </div>
+
+      <div class="strategy-card">
+        <strong>If you drive to an event, plan your exit before you arrive.</strong> Post-event traffic near the Coliseum and SoFi will be severe. Strategies that work: park at a Metro station further out and ride the last few stops in, leave immediately after the final event (don't linger), or book a rideshare pickup at a designated spot 3–5 blocks from the venue rather than right outside.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Rideshare (Uber/Lyft) reality check.</strong> Surge pricing near Olympic venues during peak hours will be significant — expect $40–80+ for short rides near event end times. Rideshare is best for off-peak moves (morning, midday, late night) or when you're outside the core transit corridors. Don't rely on it as your primary strategy on Jul 22–24 when all three venues are active simultaneously.
+      </div>
+
+      <!-- VENUE-BY-VENUE -->
+      <div class="section-hdr">Venue-by-venue transit guide</div>
+
+      <div class="strategy-card">
+        <strong>LA Memorial Coliseum — Exposition Park</strong><br><br>
+        Best transit: <strong>E Line to Expo/Vermont or Expo/Western station</strong>, then short walk (~10 min) or shuttle through Exposition Park. From Santa Monica: ~35 min. From DTLA: ~15 min.<br>
+        Parking: Limited and expensive. Exposition Park has some lots but they fill fast. USC campus adjacent — no public event parking there.<br>
+        Tip: The walk through Exposition Park from the E Line station is pleasant — plan for it and enjoy it rather than rushing.
+      </div>
+
+      <div class="strategy-card">
+        <strong>DTLA Arena (Gymnastics, Boxing)</strong><br><br>
+        Best transit: <strong>B or D Line to 7th St/Metro Center</strong>, then 10 min walk. Or E Line to Pico station, walk north. From Santa Monica E Line: ~50 min. From Exposition Park: ~15 min back toward DTLA.<br>
+        Parking: Multiple garages in DTLA but event pricing will be steep ($40–70). Street parking essentially nonexistent on event days.<br>
+        Tip: DTLA Arena is right next to LA Convention Center and Peacock Theater — if you're doing back-to-back events in the DTLA zone, you can walk between them.
+      </div>
+
+      <div class="strategy-card">
+        <strong>SoFi Stadium — Inglewood (Swimming)</strong><br><br>
+        Best transit: <strong>K Line to Downtown Inglewood or Fairview Heights station</strong>, then the new Inglewood Transit Connector (ITC automated people mover) directly to SoFi/Intuit Dome. Transfer from E Line at Crenshaw/Expo station. Total from Santa Monica: ~55 min. From DTLA: ~35 min.<br>
+        Parking: Hollywood Park area has large parking structures but they'll be priced at $60–100+ on event days and gridlocked for 1–2 hours post-event. Strongly recommend Metro for SoFi.<br>
+        Tip: SoFi is enormous. Leave the venue at least 2 hours before next commitments. Post-swimming finals (6 PM) traffic leaving Inglewood on event nights will be the worst bottleneck of your trip — have a plan.
+      </div>
+
+      <!-- GETTING AROUND ON YOUR DOUBLE-EVENT DAYS -->
+      <div class="section-hdr">The Jul 22–24 double-event day plan</div>
+
+      <div class="strategy-card">
+        <strong>The hardest logistical day: Gymnastics 2 PM + Swimming 6 PM</strong><br><br>
+        This is the most popular same-day combination — Gymnastics apparatus finals at DTLA Arena (~2 PM) followed by Swimming finals at SoFi (6 PM).<br><br>
+        <strong>Recommended route:</strong> From your hotel → E Line → DTLA Arena. After gymnastics ends (~4:30 PM), head to 7th St/Metro Center → transfer to K Line toward Inglewood → ITC to SoFi. Arrive at SoFi by ~5:30 PM. <strong>Total transit time: 40–50 min if you move quickly.</strong><br><br>
+        Do not try to drive this. Post-gymnastics traffic leaving DTLA Arena and pre-swimming traffic into Inglewood will collide perfectly. Metro is the only realistic option.
+      </div>
+
+      <div class="strategy-card">
+        <strong>The easier day: Athletics evening only (Coliseum)</strong><br><br>
+        E Line to Exposition Park. No transfers, no venue switches, one stadium, full evening. This is the most relaxed event day logistically. Arrive 60–90 min early, enjoy the park, be in your seats. Post-event: E Line back west. Easy.
+      </div>
+
+      <!-- PRACTICAL TIPS -->
+      <div class="section-hdr">Practical tips for a group of 5–6</div>
+
+      <div class="strategy-card">
+        <strong>Get everyone a TAP card before day one.</strong> Loading individual fares on event days wastes time. Pre-load enough for the trip (Metro fare is ~$1.75/ride, day passes ~$7) and keep them in your wallet, not your phone — Metro reader response is faster on physical cards during crowd surges at stations.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Designate a family meet point at every venue.</strong> Large venues like SoFi (38,000) and the Coliseum (77,000) are easy to get separated in, especially post-event when everyone is funneling out. Pick a landmark outside the venue gates — a specific entrance or landmark — and set it before you go in, not after you get separated.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Water and heat.</strong> July in LA means 85–100°F inland. The Coliseum and SoFi are largely uncovered for large sections. Bring water (check venue policies on sealed bottles), wear light clothing, and wear sunscreen. The Gymnastics venue (DTLA Arena) is fully indoor and air-conditioned — it'll be a relief after outdoor events.
+      </div>
+
+      <div class="strategy-card">
+        <strong>Arrive at SoFi earlier than you think you need to.</strong> The venue is being converted from an NFL stadium to a 38,000-seat swim arena — security and entry logistics for that configuration during the Olympics will be unfamiliar to staff and fans alike. Budget 90 min before the swimming finals start time to be in your seat comfortably.
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<script>
+const SPORTS = [
+  { id:'athletics',   label:'Athletics',        cls:'c-athletics',  venue:'LA Mem. Coliseum',    zone:'Exposition Park' },
+  { id:'gymnastics',  label:'Art. Gymnastics',  cls:'c-gymnastics', venue:'DTLA Arena',           zone:'DTLA' },
+  { id:'swimming',    label:'Swimming',          cls:'c-swimming',   venue:'SoFi / 2028 Stadium', zone:'Inglewood' },
+  { id:'beachvb',     label:'Beach Volleyball',  cls:'c-beachvb',    venue:'Alamitos Beach',       zone:'Long Beach' },
+  { id:'equestrian',  label:'Equestrian',        cls:'c-equestrian', venue:'Santa Anita Park',     zone:'Arcadia' },
+  { id:'waterpolo',   label:'Water Polo',        cls:'c-waterpolo',  venue:'LB Aquatics Ctr',      zone:'Long Beach' },
+  { id:'basketball',  label:'Basketball',        cls:'c-basketball', venue:'Intuit Dome',          zone:'Inglewood' },
+  { id:'3x3bball',    label:'3x3 Basketball',    cls:'c-3x3bball',   venue:'Valley Complex',       zone:'Valley' },
+  { id:'soccer',      label:'Soccer',            cls:'c-soccer',     venue:'Rose Bowl + multi',    zone:'Pasadena/multi' },
+  { id:'volleyball',  label:'Volleyball',        cls:'c-volleyball', venue:'Honda Center',         zone:'Anaheim' },
+  { id:'diving',      label:'Diving',            cls:'c-diving',     venue:'Rose Bowl Aquatics',   zone:'Pasadena' },
+  { id:'tennis',      label:'Tennis',            cls:'c-tennis',     venue:'Carson Courts',        zone:'Carson' },
+  { id:'badminton',   label:'Badminton',         cls:'c-badminton',  venue:'Galen Center',         zone:'Exposition Park' },
+  { id:'boxing',      label:'Boxing',            cls:'c-boxing',     venue:'DTLA Arena / Peacock', zone:'DTLA' },
+  { id:'judo',        label:'Judo',              cls:'c-judo',       venue:'LA Convention Ctr',    zone:'DTLA' },
+  { id:'cycling',     label:'Cycling',           cls:'c-cycling',    venue:'Multi-venue',          zone:'Multi' },
+  { id:'rowing',      label:'Rowing',            cls:'c-rowing',     venue:'Marine Stadium',       zone:'Long Beach' },
+  { id:'sailing',     label:'Sailing',           cls:'c-sailing',    venue:'Belmont Shore',        zone:'Long Beach' },
+  { id:'archery',     label:'Archery',           cls:'c-archery',    venue:'Carson Stadium',       zone:'Carson' },
+  { id:'fencing',     label:'Fencing',           cls:'c-fencing',    venue:'LA Convention Ctr',    zone:'DTLA' },
+  { id:'shooting',    label:'Shooting',          cls:'c-shooting',   venue:'Multi-venue',          zone:'Multi' },
+  { id:'weightlift',  label:'Weightlifting',     cls:'c-weightlift', venue:'Peacock Theater',      zone:'DTLA' },
+  { id:'wrestling',   label:'Wrestling',         cls:'c-wrestling',  venue:'LA Convention Ctr',    zone:'DTLA' },
+  { id:'taekwondo',   label:'Taekwondo',         cls:'c-taekwondo',  venue:'LA Convention Ctr',    zone:'DTLA' },
+  { id:'handball',    label:'Handball',          cls:'c-handball',   venue:'Long Beach Arena',     zone:'Long Beach' },
+  { id:'hockey',      label:'Field Hockey',      cls:'c-hockey',     venue:'Carson Field',         zone:'Carson' },
+  { id:'rugby',       label:'Rugby Sevens',      cls:'c-rugby',      venue:'Carson Stadium',       zone:'Carson' },
+  { id:'triathlon',   label:'Triathlon',         cls:'c-triathlon',  venue:'Venice Beach',         zone:'Venice' },
+  { id:'climbing',    label:'Sport Climbing',    cls:'c-climbing',   venue:'LB Climbing Theater',  zone:'Long Beach' },
+  { id:'skateboard',  label:'Skateboarding',     cls:'c-skateboard', venue:'Valley Complex',       zone:'Valley' },
+  { id:'bmx',         label:'BMX',               cls:'c-bmx',        venue:'Valley Complex',       zone:'Valley' },
+  { id:'golf',        label:'Golf',              cls:'c-golf',       venue:'Riviera Country Club', zone:'Riviera' },
+  { id:'canoe',       label:'Canoe/Kayak',       cls:'c-canoe',      venue:'OKC / Marine Stad.',   zone:'Multi' },
+  { id:'artistic',    label:'Artistic Swimming', cls:'c-artistic',   venue:'LB Aquatics Ctr',      zone:'Long Beach' },
+  { id:'rhythmic',    label:'Rhythmic Gym.',     cls:'c-rhythmic',   venue:'Galen Center',         zone:'Exposition Park' },
+  { id:'trampoline',  label:'Trampoline Gym.',   cls:'c-trampoline', venue:'DTLA Arena',           zone:'DTLA' },
+  { id:'modern',      label:'Modern Pentathlon', cls:'c-modern',     venue:'Valley Complex',       zone:'Valley' },
+  { id:'surfing',     label:'Surfing',           cls:'c-surfing',    venue:'Trestles Beach',       zone:'Trestles' },
+  { id:'openwater',   label:'Open Water Swim',   cls:'c-openwater',  venue:'Belmont Shore',        zone:'Long Beach' },
+  { id:'flagfb',      label:'Flag Football',     cls:'c-flagfb',     venue:'Expo Park Stadium',    zone:'Exposition Park' },
+  { id:'lacrosse',    label:'Lacrosse',          cls:'c-lacrosse',   venue:'Expo Park Stadium',    zone:'Exposition Park' },
+  { id:'baseball',    label:'Baseball',          cls:'c-baseball',   venue:'Dodger Stadium',       zone:'DTLA-area' },
+  { id:'softball',    label:'Softball',          cls:'c-softball',   venue:'OKC Softball Park',    zone:'Oklahoma City' },
+  { id:'cricket',     label:'Cricket',           cls:'c-cricket',    venue:'Fairgrounds Cricket',  zone:'Pomona' },
+  { id:'squash',      label:'Squash',            cls:'c-squash',     venue:'Universal City',       zone:'Universal City' },
+  { id:'coastrow',    label:'Coastal Rowing',    cls:'c-coastrow',   venue:'Belmont Shore',        zone:'Long Beach' },
+  { id:'mtbike',      label:'Mountain Bike',     cls:'c-mtbike',     venue:'Industry Hills MTB',   zone:'City of Industry' },
+];
+
+const G = (id) => document.getElementById(id);
+const gld = '<span class="medal-pill">GOLD</span>';
+const ntag = '<span class="new-pill">NEW</span>';
+
+const SCHEDULE = [
+  {
+    date:'Wed July 12', day:'Day −2', note:'Pre-competition opens',
+    events:[
+      {sport:'waterpolo', sessions:[{t:'1 PM · 5:30 PM · 10 PM', e:'M Preliminary group play (3 sessions, 2 matches each)'}]},
+      {sport:'soccer', sessions:[{t:'Times TBA', e:'M Group play (pre-competition)'}]},
+      {sport:'basketball', sessions:[{t:'3 PM · 9 PM · 12:30 AM', e:'W Group play'}]},
+      {sport:'cricket', sessions:[{t:'12 PM · 9 PM', e:'W Group play'}]},
+      {sport:'hockey', sessions:[{t:'12 PM · 8 PM', e:'M Group play'}]},
+      {sport:'handball', sessions:[{t:'12 PM · 5 PM · 10 PM', e:'M Group play'}]},
+      {sport:'rugby', sessions:[{t:'1 PM · 7 PM', e:'W Group play'}]},
+    ]
+  },
+  {
+    date:'Thu July 13', day:'Day −1',
+    events:[
+      {sport:'waterpolo', sessions:[{t:'Multiple sessions', e:'W Preliminary group play begins'}]},
+      {sport:'baseball', sessions:[{t:'2 PM · 10 PM', e:'Opening round'}]},
+      {sport:'basketball', sessions:[{t:'3 PM · 9 PM · 12:30 AM', e:'M Group play · W Group play'}]},
+      {sport:'cricket', sessions:[{t:'12 PM · 9 PM', e:'W Group play'}]},
+      {sport:'hockey', sessions:[{t:'12 PM · 8 PM', e:'W Group play'}]},
+      {sport:'handball', sessions:[{t:'12 PM · 5 PM · 10 PM', e:'W Group play'}]},
+      {sport:'rugby', sessions:[{t:'1 PM', e:'W Classification / M Group play begins'}]},
+    ]
+  },
+  {
+    date:'Fri July 14', day:'Day 0 · Opening Ceremony',
+    events:[
+      {sport:'equestrian', sessions:[{t:'Morning', e:'Eventing — 1st horse inspection (no competition)'}]},
+      {sport:'canoe', sessions:[{t:'Morning', e:'Canoe Slalom begins (OKC Whitewater Center)'}]},
+    ]
+  },
+  {
+    date:'Sat July 15', day:'Day 1 · First full day',
+    conflict:'Gymnastics 3 sessions + Athletics evening — plan carefully',
+    events:[
+      {sport:'athletics', sessions:[
+        {t:'Morning · ~9 AM', e:'W 100m Preliminary & Round 1 · M 100m Preliminary & Round 1 · W 5000m Round 1 · W 800m Round 1 · W Shot Put Qual · M Pole Vault Qual · W Hammer Qual'},
+        {t:'Evening · ~3:15 PM', e:'M High Jump Qual · M 400mH Round 1 · M Discus Qual · W Triple Jump Qual · W 400m Round 1 · W Shot Put Final '+gld+' · W 100m Semifinal · M 10,000m Final '+gld+' · W 100m Final '+gld}
+      ]},
+      {sport:'gymnastics', sessions:[
+        {t:'11:30 AM', e:'M Qualification Session 1'},
+        {t:'3:30 PM', e:'M Qualification Session 2'},
+        {t:'7:30 PM', e:'M Qualification Session 3'},
+      ]},
+      {sport:'beachvb', sessions:[{t:'9 AM · 2 PM · 8 PM', e:'M & W Preliminary group play (3 sessions)'}]},
+      {sport:'equestrian', sessions:[{t:'9 AM', e:'Eventing Dressage — Day 1 of 2'}]},
+      {sport:'waterpolo', sessions:[{t:'2:30 PM · 5:30 PM · 9 PM', e:'M & W Preliminary group play'}]},
+      {sport:'basketball', sessions:[{t:'3 PM · 9 PM · 12:30 AM', e:'M Group play'}]},
+      {sport:'triathlon', sessions:[{t:'7:30 AM', e:'W Triathlon Final '+gld}]},
+      {sport:'badminton', sessions:[{t:'11 AM · 5 PM · 9:30 PM', e:'All events group play'}]},
+      {sport:'baseball', sessions:[{t:'2 PM · 10 PM', e:'Opening round'}]},
+      {sport:'boxing', sessions:[{t:'3 PM · 10 PM', e:'W 54kg/60kg/65kg · M 55kg/65kg/+90kg Prelims'}]},
+      {sport:'canoe', sessions:[{t:'11 AM', e:'W Kayak Single Semis & Final '+gld}]},
+      {sport:'cycling', sessions:[{t:'1:30 PM', e:'BMX Racing — M & W Quarterfinals'}]},
+      {sport:'equestrian', sessions:[]},
+      {sport:'fencing', sessions:[{t:'12 PM · 9:30 PM', e:'W Epee / M Sabre · Semis & Finals '+gld}]},
+      {sport:'hockey', sessions:[{t:'12 PM · 8:30 PM', e:'M & W Group play'}]},
+      {sport:'flagfb', sessions:[{t:'5 PM · 10 PM', e:'W & M Preliminary games '+ntag}]},
+      {sport:'handball', sessions:[{t:'Multiple', e:'M & W Group play'}]},
+      {sport:'judo', sessions:[{t:'12 PM · 9:30 PM', e:'W −48kg · M −60kg Elimination through Final '+gld+' '+gld}]},
+      {sport:'rugby', sessions:[{t:'Multiple', e:'M & W Group play · W Final '+gld}]},
+      {sport:'shooting', sessions:[{t:'Various', e:'Rifle / Pistol / Shotgun events'}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'W Group play'}]},
+      {sport:'tennis', sessions:[{t:'Multiple', e:'M & W Singles / Doubles First rounds'}]},
+    ]
+  },
+  {
+    date:'Sun July 16', day:'Day 2',
+    events:[
+      {sport:'athletics', sessions:[
+        {t:'Morning · ~9 AM', e:'M Decathlon 100m/LJ/SP · W Discus Qual · M Shot Put Qual · W 800m Repechage · Mixed 4x400m Relay Round 1 · M Long Jump Qual · M 1500m Round 1'},
+        {t:'Evening · ~3:15 PM', e:'M Decathlon HJ/400m · M Shot Put Final '+gld+' · M 100m Semifinal · W Hammer Final '+gld+' · Mixed 4x400m Relay Final '+gld+' · M 100m Final '+gld}
+      ]},
+      {sport:'gymnastics', sessions:[
+        {t:'11:30 AM', e:'W Qualification Sessions 1 & 2'},
+        {t:'3:30 PM', e:'W Qualification Session 3'},
+      ]},
+      {sport:'beachvb', sessions:[{t:'9 AM · 2 PM · 8 PM', e:'M & W Preliminary group play'}]},
+      {sport:'equestrian', sessions:[{t:'Morning', e:'Eventing Dressage — Day 2 of 2'}]},
+      {sport:'waterpolo', sessions:[{t:'Multiple sessions', e:'M & W Preliminary group play'}]},
+      {sport:'triathlon', sessions:[{t:'7:30 AM', e:'M Triathlon Final '+gld}]},
+      {sport:'badminton', sessions:[{t:'Multiple', e:'All events group play'}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Group play'}]},
+      {sport:'boxing', sessions:[{t:'Multiple', e:'Multiple weight class prelims'}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'BMX Racing Finals · Road Race begins'}]},
+      {sport:'diving', sessions:[{t:'Multiple', e:'W Platform Prelims begins'}]},
+      {sport:'hockey', sessions:[{t:'Multiple', e:'M & W Group play'}]},
+      {sport:'judo', sessions:[{t:'Multiple', e:'W −52kg · M −66kg Finals '+gld+' '+gld}]},
+      {sport:'shooting', sessions:[{t:'Various', e:'Multiple events'}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'M & W Group play'}]},
+      {sport:'tennis', sessions:[{t:'Multiple', e:'All events rounds'}]},
+      {sport:'wrestling', sessions:[{t:'Multiple', e:'Events begin'}]},
+    ]
+  },
+  {
+    date:'Mon July 17', day:'Day 3',
+    events:[
+      {sport:'athletics', sessions:[
+        {t:'Morning · ~9 AM', e:'M Decathlon 110mH/Discus/PV/Javelin · W 3000m SC Round 1 · M 400m Round 1 · W/M 400mH Repechage'},
+        {t:'Evening · ~3:30 PM', e:'M Pole Vault Final '+gld+' · W Triple Jump Final '+gld+' · Mixed 4x100m Relay Round 1 & Final '+gld+' · W 800m Semi · M Decathlon Final'}
+      ]},
+      {sport:'beachvb', sessions:[{t:'9 AM · 2 PM · 8 PM', e:'M & W Preliminary group play'}]},
+      {sport:'equestrian', sessions:[{t:'Morning', e:'Eventing Cross-Country'}]},
+      {sport:'waterpolo', sessions:[{t:'Multiple sessions', e:'M & W Preliminary group play'}]},
+      {sport:'badminton', sessions:[{t:'Multiple', e:'Group play'}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'Group play'}]},
+      {sport:'boxing', sessions:[{t:'Multiple', e:'Prelims'}]},
+      {sport:'canoe', sessions:[{t:'Various', e:'M Canoe Single Semis & Final '+gld}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Road Race events'}]},
+      {sport:'diving', sessions:[{t:'Various', e:'W Platform Semis & Final '+gld}]},
+      {sport:'fencing', sessions:[{t:'Multiple', e:'Team events'}]},
+      {sport:'hockey', sessions:[{t:'Multiple', e:'Group play'}]},
+      {sport:'judo', sessions:[{t:'Multiple', e:'−57kg/−73kg Finals '+gld+' '+gld}]},
+      {sport:'openwater', sessions:[{t:'1:30 PM', e:'W 10km Marathon Swim Final '+gld}]},
+      {sport:'rowing', sessions:[{t:'Morning', e:'Heats begin'}]},
+      {sport:'shooting', sessions:[{t:'Various', e:'Multiple events'}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'Group play'}]},
+      {sport:'tennis', sessions:[{t:'Multiple', e:'All events rounds'}]},
+    ]
+  },
+  {
+    date:'Tue July 18', day:'Day 4',
+    events:[
+      {sport:'athletics', sessions:[
+        {t:'Morning · ~9 AM', e:'W Pole Vault Qual · M 3000m SC Round 1 · W 400mH Round 1 · M Triple Jump Qual · M 110mH Round 1'},
+        {t:'Evening · ~3:50 PM', e:'M 200m Round 1 · M High Jump Final '+gld+' · M Discus Final '+gld+' · W 5000m Final '+gld+' · M 400mH Semi · M 1500m Semi · W 400m Semi · W 800m Final '+gld}
+      ]},
+      {sport:'gymnastics', sessions:[{t:'9 PM', e:'W Team Final '+gld}]},
+      {sport:'beachvb', sessions:[{t:'9 AM · 2 PM · 8 PM', e:'M & W Preliminary group play'}]},
+      {sport:'equestrian', sessions:[{t:'Morning + afternoon', e:'Eventing Team & Individual Finals '+gld+' '+gld+' · Dressage horse inspection'}]},
+      {sport:'waterpolo', sessions:[{t:'Multiple sessions', e:'M & W Preliminary group play'}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Group play'}]},
+      {sport:'badminton', sessions:[{t:'Multiple', e:'Group play'}]},
+      {sport:'baseball', sessions:[{t:'Various', e:'Semifinals'}]},
+      {sport:'boxing', sessions:[{t:'Multiple', e:'Prelims'}]},
+      {sport:'canoe', sessions:[{t:'Various', e:'W Canoe Single Semis & Final '+gld}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Mountain Bike W Final '+gld}]},
+      {sport:'diving', sessions:[{t:'Various', e:'M Springboard events'}]},
+      {sport:'fencing', sessions:[{t:'Multiple', e:'W Team Epee Final '+gld}]},
+      {sport:'hockey', sessions:[{t:'Multiple', e:'Group play'}]},
+      {sport:'judo', sessions:[{t:'Multiple', e:'−63kg/−81kg Finals '+gld+' '+gld}]},
+      {sport:'openwater', sessions:[{t:'1:30 PM', e:'M 10km Marathon Swim Final '+gld}]},
+      {sport:'rowing', sessions:[{t:'Morning', e:'Heats/Repechage'}]},
+      {sport:'shooting', sessions:[{t:'Various', e:'Multiple events'}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'Group play'}]},
+      {sport:'tennis', sessions:[{t:'Multiple', e:'Quarterfinals'}]},
+    ]
+  },
+  {
+    date:'Wed July 19', day:'Day 5',
+    events:[
+      {sport:'athletics', sessions:[
+        {t:'Morning · ~9 AM', e:'M Hammer Qual · Repechages · W Long Jump Qual · W 3000m SC Final '+gld},
+        {t:'Evening · ~4 PM', e:'W Discus Final '+gld+' · M Long Jump Final '+gld+' · M 1500m Final '+gld+' · M 400mH Final '+gld}
+      ]},
+      {sport:'gymnastics', sessions:[{t:'Evening', e:'M Team Final '+gld}]},
+      {sport:'beachvb', sessions:[{t:'9 AM · 2 PM · 8 PM', e:'M & W Preliminary group play'}]},
+      {sport:'equestrian', sessions:[{t:'Rest day', e:'No competition — Dressage begins next day'}]},
+      {sport:'waterpolo', sessions:[{t:'Multiple sessions', e:'M & W Preliminary group play'}]},
+      {sport:'baseball', sessions:[{t:'Various', e:'Gold Medal Game '+gld}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Group play'}]},
+      {sport:'badminton', sessions:[{t:'Multiple', e:'Group play / knockouts'}]},
+      {sport:'boxing', sessions:[{t:'Multiple', e:'Prelims'}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Mountain Bike M Final '+gld}]},
+      {sport:'diving', sessions:[{t:'Various', e:'M Springboard Semis/Final '+gld}]},
+      {sport:'fencing', sessions:[{t:'Multiple', e:'M Team Foil events'}]},
+      {sport:'hockey', sessions:[{t:'Multiple', e:'Group play'}]},
+      {sport:'judo', sessions:[{t:'Multiple', e:'−70kg/−90kg Finals '+gld+' '+gld}]},
+      {sport:'rowing', sessions:[{t:'Morning', e:'Finals begin'}]},
+      {sport:'shooting', sessions:[{t:'Various', e:'Multiple events'}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'Group play / knockouts'}]},
+      {sport:'tennis', sessions:[{t:'Multiple', e:'Semifinal / medals'}]},
+    ]
+  },
+  {
+    date:'Thu July 20', day:'Day 6',
+    events:[
+      {sport:'athletics', sessions:[
+        {t:'Morning · ~9:30 AM', e:'W Javelin Qual · W High Jump Qual · M 800m Round 1 · W 200m Repechage · M 3000m SC Final '+gld},
+        {t:'Evening · ~3:30 PM', e:'W Pole Vault Final '+gld+' · M Hammer Final '+gld+' · W 400mH Semi · M 400m Semi · M 110mH Semi · M 200m Semi · W 400m Final '+gld}
+      ]},
+      {sport:'gymnastics', sessions:[{t:'Evening', e:'M All-Around Final '+gld}]},
+      {sport:'beachvb', sessions:[{t:'9 AM · 2 PM · 8 PM', e:'M & W Preliminary group play'}]},
+      {sport:'equestrian', sessions:[{t:'Morning', e:'Dressage Grand Prix — Day 1 of 2'}]},
+      {sport:'waterpolo', sessions:[{t:'Multiple sessions', e:'M & W Preliminary group play'}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Group play'}]},
+      {sport:'badminton', sessions:[{t:'Multiple', e:'Knockouts'}]},
+      {sport:'boxing', sessions:[{t:'Multiple', e:'Prelims/QF'}]},
+      {sport:'canoe', sessions:[{t:'Various', e:'Sprint events begin'}]},
+      {sport:'cricket', sessions:[{t:'Various', e:'W Group play'}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Track Cycling begins · Road Time Trial'}]},
+      {sport:'diving', sessions:[{t:'Various', e:'W Synchro Platform Final '+gld}]},
+      {sport:'fencing', sessions:[{t:'Multiple', e:'Events'}]},
+      {sport:'hockey', sessions:[{t:'Multiple', e:'Group play'}]},
+      {sport:'judo', sessions:[{t:'Multiple', e:'+78kg/+100kg Finals '+gld+' '+gld+' · Mixed Team'}]},
+      {sport:'modern', sessions:[{t:'Various', e:'Events begin'}]},
+      {sport:'rowing', sessions:[{t:'Morning', e:'Finals'}]},
+      {sport:'shooting', sessions:[{t:'Various', e:'Multiple events'}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'M Group play / knockouts'}]},
+      {sport:'triathlon', sessions:[{t:'Morning', e:'Mixed Relay Final '+gld}]},
+    ]
+  },
+  {
+    date:'Fri July 21', day:'Day 7',
+    events:[
+      {sport:'athletics', sessions:[
+        {t:'Morning · ~9:35 AM', e:'W Heptathlon 100mH/HJ · M 5000m Round 1 · W 100mH Round 1 · M Triple Jump Final '+gld+' · M 800m Repechage'},
+        {t:'Evening · ~4:15 PM', e:'W Heptathlon SP/200m · M Javelin Qual · W 1500m Semi · W 200m Semi · W 10,000m Final '+gld+' · M 110mH Final '+gld+' · M 200m Final '+gld}
+      ]},
+      {sport:'gymnastics', sessions:[{t:'Evening', e:'W All-Around Final '+gld}]},
+      {sport:'beachvb', sessions:[{t:'9 AM · 2 PM · 8 PM', e:'M & W Preliminary group play — last full prelim day'}]},
+      {sport:'equestrian', sessions:[{t:'Morning', e:'Dressage Grand Prix — Day 2 of 2'}]},
+      {sport:'waterpolo', sessions:[{t:'Multiple sessions', e:'M & W Semifinals'}]},
+      {sport:'archery', sessions:[{t:'Various', e:'Compound Bow Final '+gld+' '+ntag}]},
+      {sport:'badminton', sessions:[{t:'Multiple', e:'Finals '+gld+' '+gld}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Group play'}]},
+      {sport:'boxing', sessions:[{t:'Multiple', e:'M Flag Football Gold '+gld+' '+ntag}]},
+      {sport:'canoe', sessions:[{t:'Various', e:'Sprint heats'}]},
+      {sport:'cricket', sessions:[{t:'Various', e:'W Group play'}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Track events'}]},
+      {sport:'diving', sessions:[{t:'Various', e:'M Synchro Platform Final '+gld}]},
+      {sport:'flagfb', sessions:[{t:'Various', e:'M Gold Medal Game '+gld+' '+ntag}]},
+      {sport:'golf', sessions:[{t:'Various', e:'Rounds begin'}]},
+      {sport:'handball', sessions:[{t:'Various', e:'Knockout rounds'}]},
+      {sport:'hockey', sessions:[{t:'Multiple', e:'Knockouts / QF begin'}]},
+      {sport:'rowing', sessions:[{t:'Morning', e:'Finals'}]},
+      {sport:'sailing', sessions:[{t:'Various', e:'Events begin'}]},
+      {sport:'skateboard', sessions:[{t:'Various', e:'Events begin'}]},
+      {sport:'squash', sessions:[{t:'Various', e:'W Bronze & Gold '+gld}]},
+      {sport:'tennis', sessions:[{t:'Multiple', e:'M & W Finals '+gld+' '+gld}]},
+    ]
+  },
+  {
+    date:'Sat July 22', day:'Day 8 · Swimming opens',
+    conflict:'Athletics evening + Swimming prelims/finals + Gymnastics apparatus — split the family or choose',
+    events:[
+      {sport:'athletics', sessions:[{t:'Evening only · ~2:05 PM', e:'W Heptathlon LJ/Javelin · W 100mH Repechage · M 800m Semi · W Long Jump Final '+gld+' · M 4x100m Relay Round 1 · W 400mH Final '+gld+' · M 400m Final '+gld+' · W Heptathlon Final '+gld+' · W 200m Final '+gld}]},
+      {sport:'gymnastics', sessions:[{t:'~2:30 PM', e:'Apparatus Finals — M & W events '+gld+' '+gld}]},
+      {sport:'swimming', sessions:[
+        {t:'9:30 AM – Prelims', e:'W 100m Butterfly · M 400m Free · M 50m Fly · W 50m Back · M 100m Breast · W 400m Free · M & W 4x100m Free Relay heats'},
+        {t:'6 PM – Finals', e:'M 400m Free Final '+gld+' · W 400m Free Final '+gld+' · M 4x100m Free Relay Final '+gld+' · W 4x100m Free Relay Final '+gld}
+      ]},
+      {sport:'beachvb', sessions:[{t:'9 AM · 7 PM', e:'M & W Preliminary — last day (2 sessions)'}]},
+      {sport:'equestrian', sessions:[{t:'Morning', e:'Dressage Grand Prix Special — Team Final '+gld}]},
+      {sport:'waterpolo', sessions:[{t:'3 PM', e:'M Bronze-medal match · M Gold-medal match '+gld}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Quarterfinals begin'}]},
+      {sport:'boxing', sessions:[{t:'Various', e:'Quarterfinals'}]},
+      {sport:'canoe', sessions:[{t:'Various', e:'Sprint Finals'}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Track Finals · Road events'}]},
+      {sport:'diving', sessions:[{t:'Various', e:'M Synchro Springboard Final '+gld}]},
+      {sport:'flagfb', sessions:[{t:'Various', e:'W Gold Medal Game '+gld+' '+ntag}]},
+      {sport:'golf', sessions:[{t:'Various', e:'Rounds'}]},
+      {sport:'handball', sessions:[{t:'Various', e:'M & W QF/SF'}]},
+      {sport:'hockey', sessions:[{t:'Various', e:'QF/SF'}]},
+      {sport:'rowing', sessions:[{t:'Morning', e:'Finals '+gld}]},
+      {sport:'rugby', sessions:[{t:'Various', e:'M Final day'}]},
+      {sport:'sailing', sessions:[{t:'Various', e:'Medal races'}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'Knockout rounds'}]},
+      {sport:'squash', sessions:[{t:'Various', e:'M Bronze & Gold '+gld}]},
+      {sport:'volleyball', sessions:[{t:'Various', e:'Group play'}]},
+    ]
+  },
+  {
+    date:'Sun July 23', day:'Day 9 · W Water Polo finals',
+    conflict:'Athletics evening finals + Swimming finals both ~6 PM — different venues, must choose one',
+    events:[
+      {sport:'athletics', sessions:[{t:'Evening only · ~6:40 PM', e:'W/M 4x400m Relay Round 1 · W High Jump Final '+gld+' · W Javelin Final '+gld+' · W 4x100m Relay Round 1 · W 100mH Semi · M 800m Final '+gld+' · W 1500m Final '+gld+' · M 4x100m Relay Final '+gld}]},
+      {sport:'gymnastics', sessions:[{t:'~2:30 PM', e:'Apparatus Finals — M & W events '+gld+' '+gld}]},
+      {sport:'swimming', sessions:[
+        {t:'9:30 AM – Prelims', e:'W 100m Breast · M 100m Back · W 100m Free · M 400m IM heats'},
+        {t:'6 PM – Finals', e:'W 100m Butterfly Final '+gld+' · M 50m Fly Final '+gld+' · M 400m IM Final '+gld+' · M 100m Back Final '+gld+' · W 50m Back Final '+gld+' · M 100m Breast Final '+gld}
+      ]},
+      {sport:'beachvb', sessions:[{t:'9 AM · 1 PM · 5 PM · 9 PM', e:'Round of 16 (4 sessions)'}]},
+      {sport:'equestrian', sessions:[{t:'Rest day', e:'Horse inspections — no competition'}]},
+      {sport:'waterpolo', sessions:[{t:'3 PM', e:'W Bronze-medal match · W Gold-medal match '+gld}]},
+      {sport:'3x3bball', sessions:[{t:'Various', e:'M & W Finals '+gld+' '+gld}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'QF continues'}]},
+      {sport:'boxing', sessions:[{t:'Various', e:'Quarterfinals / Semis'}]},
+      {sport:'canoe', sessions:[{t:'Various', e:'Sprint Finals'}]},
+      {sport:'climbing', sessions:[{t:'Various', e:'Events begin'}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Track & Road events'}]},
+      {sport:'diving', sessions:[{t:'Various', e:'W Springboard events'}]},
+      {sport:'golf', sessions:[{t:'Various', e:'Rounds'}]},
+      {sport:'handball', sessions:[{t:'Various', e:'SF/Finals'}]},
+      {sport:'hockey', sessions:[{t:'Various', e:'Finals '+gld+' '+gld}]},
+      {sport:'judo', sessions:[{t:'Various', e:'Mixed Team Final '+gld}]},
+      {sport:'rowing', sessions:[{t:'Morning', e:'Finals'}]},
+      {sport:'sailing', sessions:[{t:'Various', e:'Medal races'}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'W Final '+gld}]},
+      {sport:'volleyball', sessions:[{t:'Various', e:'Group play'}]},
+    ]
+  },
+  {
+    date:'Mon July 24', day:'Day 10 · Last in-stadium athletics',
+    conflict:'Athletics + Gymnastics + Swimming finals all active — three-way split possible if family divides',
+    events:[
+      {sport:'athletics', sessions:[{t:'Evening only · ~7:20 PM', e:'M Javelin Final '+gld+' · W 4x100m Relay Final '+gld+' · M 5000m Final '+gld+' · W 100mH Final '+gld+' · M 4x400m Relay Final '+gld+' · W 4x400m Relay Final '+gld+' — last in-stadium session'}]},
+      {sport:'gymnastics', sessions:[{t:'2 PM', e:'Final apparatus finals session — M & W '+gld+' '+gld}]},
+      {sport:'swimming', sessions:[
+        {t:'9:30 AM – Prelims', e:'W 400m IM · M 200m Free · W 100m Back · M 50m Breast · M 200m Fly · M 1500m Free heats'},
+        {t:'6 PM – Finals', e:'W 100m Free Final '+gld+' · M 100m Back Final '+gld+' · W 400m IM Final '+gld+' · W 100m Breast Final '+gld}
+      ]},
+      {sport:'beachvb', sessions:[{t:'9 AM · 1 PM · 5 PM · 9 PM', e:'Round of 16 continues (4 sessions)'}]},
+      {sport:'equestrian', sessions:[{t:'Morning', e:'Dressage Individual Final — Grand Prix Freestyle '+gld+' · Jumping re-inspection'}]},
+      {sport:'archery', sessions:[{t:'Various', e:'Recurve Finals '+gld+' '+gld}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Quarterfinals'}]},
+      {sport:'boxing', sessions:[{t:'Various', e:'Semis'}]},
+      {sport:'canoe', sessions:[{t:'Various', e:'Sprint Finals'}]},
+      {sport:'climbing', sessions:[{t:'Various', e:'Boulder/Lead events'}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Track events'}]},
+      {sport:'diving', sessions:[{t:'Various', e:'W Springboard Final '+gld}]},
+      {sport:'golf', sessions:[{t:'Various', e:'Mixed Team Final '+gld}]},
+      {sport:'handball', sessions:[{t:'Various', e:'W Final '+gld}]},
+      {sport:'sailing', sessions:[{t:'Various', e:'Medal races'}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'M QF / W bronze'}]},
+      {sport:'volleyball', sessions:[{t:'Various', e:'Group play / QF'}]},
+      {sport:'wrestling', sessions:[{t:'Various', e:'Finals begin'}]},
+    ]
+  },
+  {
+    date:'Tue July 25', day:'Day 11 · Last gymnastics day',
+    events:[
+      {sport:'gymnastics', sessions:[{t:'4–6:30 PM', e:'Mixed Team Final '+gld+' '+ntag+' — last gymnastics event of the Games'}]},
+      {sport:'swimming', sessions:[
+        {t:'9:30 AM – Prelims', e:'M 200m Back · W 200m Fly · W 200m Free · M 100m Free · W 50m Breast · M 4x200m Free Relay heats'},
+        {t:'6 PM – Finals', e:'M 200m Free Final '+gld+' · W 100m Back Final '+gld+' · M 200m Fly Final '+gld+' · M 1500m Free Final '+gld}
+      ]},
+      {sport:'beachvb', sessions:[{t:'1 PM · 8 PM', e:'Quarterfinals (2 sessions)'}]},
+      {sport:'equestrian', sessions:[{t:'Morning', e:'Jumping Team Qualifier'}]},
+      {sport:'archery', sessions:[{t:'Various', e:'Recurve Finals'}]},
+      {sport:'artistic', sessions:[{t:'2 PM', e:'W Duet Technical Preliminary'}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Quarterfinals'}]},
+      {sport:'boxing', sessions:[{t:'Various', e:'Semis / early Finals'}]},
+      {sport:'climbing', sessions:[{t:'Various', e:'Speed Finals '+gld}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Track Finals '+gld}]},
+      {sport:'diving', sessions:[{t:'Various', e:'Mixed Synchro events'}]},
+      {sport:'handball', sessions:[{t:'Various', e:'M Final '+gld}]},
+      {sport:'lacrosse', sessions:[{t:'Various', e:'Qualifying rounds '+ntag}]},
+      {sport:'sailing', sessions:[{t:'Various', e:'Medal races / Finals '+gld}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'M QF / SF'}]},
+      {sport:'volleyball', sessions:[{t:'Various', e:'QF'}]},
+      {sport:'wrestling', sessions:[{t:'Various', e:'Finals'}]},
+    ]
+  },
+  {
+    date:'Wed July 26', day:'Day 12',
+    events:[
+      {sport:'swimming', sessions:[
+        {t:'9:30 AM – Prelims', e:'W 200m Back · M 200m IM · M 50m Back · M & W 4x200m Free Relay heats'},
+        {t:'6 PM – Finals', e:'W 200m Free Final '+gld+' · M 100m Free Final '+gld+' · W 50m Breast Final '+gld+' · M 4x200m Free Relay Final '+gld}
+      ]},
+      {sport:'beachvb', sessions:[{t:'1 PM · 8 PM', e:'Quarterfinals continues'}]},
+      {sport:'equestrian', sessions:[{t:'Morning', e:'Jumping Team Final '+gld}]},
+      {sport:'artistic', sessions:[{t:'11 AM', e:'W Duet Free Final '+gld}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Semifinals'}]},
+      {sport:'boxing', sessions:[{t:'Various', e:'Finals '+gld}]},
+      {sport:'climbing', sessions:[{t:'Various', e:'Lead Final '+gld}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Track Finals '+gld}]},
+      {sport:'diving', sessions:[{t:'Various', e:'M Platform events'}]},
+      {sport:'lacrosse', sessions:[{t:'Various', e:'Rounds '+ntag}]},
+      {sport:'sailing', sessions:[{t:'Various', e:'Finals '+gld}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'M Semifinals'}]},
+      {sport:'volleyball', sessions:[{t:'Various', e:'Semifinals'}]},
+      {sport:'wrestling', sessions:[{t:'Various', e:'Finals '+gld}]},
+    ]
+  },
+  {
+    date:'Thu July 27', day:'Day 13',
+    events:[
+      {sport:'athletics', sessions:[{t:'Morning', e:'M & W Half Marathon Race Walk '+gld+' '+gld}]},
+      {sport:'swimming', sessions:[
+        {t:'9:30 AM – Prelims', e:'M 200m Breast · W 200m IM · W 50m Fly · M 50m Free · W 200m Back'},
+        {t:'6 PM – Finals', e:'M 200m Back Final '+gld+' · M 200m IM Final '+gld+' · M 50m Back Final '+gld+' · W 4x200m Free Relay Final '+gld}
+      ]},
+      {sport:'beachvb', sessions:[{t:'1 PM · 8 PM', e:'Semifinals — M & W'}]},
+      {sport:'equestrian', sessions:[{t:'No competition', e:'Jumping 2nd horse inspection & re-inspection'}]},
+      {sport:'artistic', sessions:[{t:'11 AM', e:'Open Team Technical Preliminary'}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Semifinals'}]},
+      {sport:'boxing', sessions:[{t:'Various', e:'Finals '+gld}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Track Finals '+gld}]},
+      {sport:'diving', sessions:[{t:'Various', e:'M Platform Final '+gld}]},
+      {sport:'lacrosse', sessions:[{t:'Various', e:'SF '+ntag}]},
+      {sport:'rhythmic', sessions:[{t:'Various', e:'Events begin'}]},
+      {sport:'sailing', sessions:[{t:'Various', e:'Finals'}]},
+      {sport:'soccer', sessions:[{t:'Various', e:'M Final '+gld}]},
+      {sport:'volleyball', sessions:[{t:'Various', e:'Bronze & Gold matches '+gld+' '+gld}]},
+    ]
+  },
+  {
+    date:'Fri July 28', day:'Day 14',
+    events:[
+      {sport:'swimming', sessions:[
+        {t:'9:30 AM – Prelims', e:'M 50m Fly · W 100m Breast · M & W 4x100m Medley Relay heats'},
+        {t:'6 PM – Finals', e:'M 200m Breast Final '+gld+' · W 200m IM Final '+gld+' · W 50m Fly Final '+gld+' · M 50m Free Final '+gld+' · W 200m Back Final '+gld}
+      ]},
+      {sport:'beachvb', sessions:[{t:'3:30–6:30 PM', e:'W Bronze & Gold medal matches '+gld}]},
+      {sport:'equestrian', sessions:[{t:'Morning', e:'Jumping Individual Qualifier'}]},
+      {sport:'artistic', sessions:[{t:'11 AM', e:'Open Team Free Preliminary'}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Bronze medal games'}]},
+      {sport:'boxing', sessions:[{t:'Various', e:'Finals '+gld}]},
+      {sport:'canoe', sessions:[{t:'Various', e:'Coastal Rowing Finals '+gld}]},
+      {sport:'climbing', sessions:[{t:'Various', e:'Combined Finals '+gld}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Track Sprint Finals '+gld}]},
+      {sport:'diving', sessions:[{t:'Various', e:'M Synchro Platform Final '+gld}]},
+      {sport:'lacrosse', sessions:[{t:'Various', e:'Finals '+gld+' '+ntag}]},
+      {sport:'rhythmic', sessions:[{t:'Various', e:'Events'}]},
+      {sport:'sailing', sessions:[{t:'Various', e:'Finals'}]},
+    ]
+  },
+  {
+    date:'Sat July 29', day:'Day 15 · Super Saturday',
+    conflict:'26 finals across 23 sports — the biggest medal day in Olympic history',
+    events:[
+      {sport:'athletics', sessions:[{t:'Morning', e:'W Marathon Final '+gld}]},
+      {sport:'swimming', sessions:[
+        {t:'9:30 AM – Prelims (last prelim day)', e:'W 800m Free · W 200m Fly · W 50m Free · M & W 4x100m Medley Relay semis'},
+        {t:'6 PM – Finals', e:'M 50m Fly Final '+gld+' · W 100m Breast Final '+gld+' · Additional medal events'}
+      ]},
+      {sport:'beachvb', sessions:[{t:'7–10 PM', e:'M Bronze & Gold medal matches '+gld+' — last beach volleyball session'}]},
+      {sport:'equestrian', sessions:[{t:'Morning', e:'Jumping Individual Final '+gld+' — last equestrian event of the Games'}]},
+      {sport:'artistic', sessions:[{t:'10:45 AM', e:'Open Team Acrobatic Final '+gld}]},
+      {sport:'basketball', sessions:[{t:'Various', e:'M & W Gold medal games '+gld+' '+gld}]},
+      {sport:'boxing', sessions:[{t:'Various', e:'Finals '+gld}]},
+      {sport:'canoe', sessions:[{t:'Various', e:'Sprint Finals '+gld}]},
+      {sport:'cricket', sessions:[{t:'Various', e:'M Gold Medal match '+gld}]},
+      {sport:'cycling', sessions:[{t:'Various', e:'Track Finals '+gld}]},
+      {sport:'golf', sessions:[{t:'Various', e:'W Final round '+gld}]},
+      {sport:'handball', sessions:[{t:'Various', e:'W & M Finals '+gld+' '+gld}]},
+      {sport:'hockey', sessions:[{t:'Various', e:'M & W Gold medal games '+gld+' '+gld}]},
+      {sport:'lacrosse', sessions:[{t:'Various', e:'Finals '+gld+' '+ntag}]},
+      {sport:'rhythmic', sessions:[{t:'Various', e:'Final '+gld}]},
+      {sport:'sailing', sessions:[{t:'Various', e:'Finals '+gld}]},
+      {sport:'skateboard', sessions:[{t:'Various', e:'Finals '+gld}]},
+      {sport:'softball', sessions:[{t:'Various', e:'Gold Medal game '+gld}]},
+      {sport:'taekwondo', sessions:[{t:'Various', e:'Finals '+gld}]},
+      {sport:'volleyball', sessions:[{t:'Various', e:'Finals '+gld}]},
+      {sport:'weightlift', sessions:[{t:'Various', e:'Finals '+gld}]},
+      {sport:'wrestling', sessions:[{t:'Various', e:'Finals '+gld}]},
+    ]
+  },
+  {
+    date:'Sun July 30', day:'Day 16 · Closing day',
+    events:[
+      {sport:'athletics', sessions:[{t:'Morning', e:'M Marathon Final '+gld+' — medals at Closing Ceremony'}]},
+      {sport:'swimming', sessions:[
+        {t:'3–4:30 PM – Finals only (no prelims)', e:'W 800m Free Final '+gld+' · W 200m Fly Final '+gld+' · W 50m Free Final '+gld+' · M 4x100m Medley Relay Final '+gld+' · W 4x100m Medley Relay Final '+gld+' — last medals of the Games'},
+        {t:'6 PM', e:'Closing Ceremony — LA Memorial Coliseum'}
+      ]},
+      {sport:'basketball', sessions:[{t:'Various', e:'3x3 Basketball Finals (if remaining)'}]},
+      {sport:'3x3bball', sessions:[{t:'Various', e:'Final events if any remain'}]},
+      {sport:'modern', sessions:[{t:'Various', e:'Modern Pentathlon Finals '+gld+' '+gld}]},
+    ]
+  },
+];
+
+let active = new Set();
+let mySchedule = new Map();
+
+function sportById(id) { return SPORTS.find(s => s.id === id); }
+
+function updateCount() {
+  const el = document.getElementById('selected-count');
+  if (el) el.textContent = active.size === 0 ? 'none selected' : active.size === SPORTS.length ? 'all selected' : active.size + ' selected';
+}
+
+function renderPills() {
+  const c = G('sport-pills');
+  c.innerHTML = '';
+  SPORTS.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'sport-pill ' + s.cls + (active.has(s.id) ? ' on' : ' off');
+    b.textContent = s.label;
+    b.onclick = () => toggleSport(s.id);
+    c.appendChild(b);
+  });
+  updateCount();
+}
+
+function toggleSport(id) {
+  if (active.has(id)) active.delete(id);
+  else active.add(id);
+  renderPills();
+  renderSchedule();
+}
+
+function selectAll() {
+  active = new Set(SPORTS.map(s => s.id));
+  renderPills();
+  renderSchedule();
+}
+
+function selectNone() {
+  active = new Set();
+  renderPills();
+  renderSchedule();
+}
+
+function renderSchedule() {
+  const out = G('schedule-output');
+  let html = '';
+  let anyDay = false;
+
+  SCHEDULE.forEach((day, dayIdx) => {
+    const rows = day.events.filter(e => active.has(e.sport));
+    if (!rows.length) return;
+    anyDay = true;
+
+    html += `<div class="day-block">`;
+    html += `<div class="day-hdr"><span class="day-name">${day.date}</span><span class="day-meta">${day.day}${day.note ? ' · ' + day.note : ''}</span></div>`;
+    if (day.conflict && rows.length > 1) {
+      html += `<div class="conflict-bar">${day.conflict}</div>`;
+    }
+
+    rows.forEach((ev, evIdx) => {
+      const sp = sportById(ev.sport);
+      if (!sp) return;
+
+      ev.sessions.forEach((sess, sessIdx) => {
+        const key = `${dayIdx}-${ev.sport}-${sessIdx}`;
+        const saved = mySchedule.has(key);
+        const btnLabel = saved ? '✓ Added' : '+ Add';
+        html += `<div class="sport-row" id="row-${key}">`;
+        html += `<div class="sport-label-col"><span class="sport-badge ${sp.cls}">${sp.label}</span><span class="venue-name">${sp.venue}</span><span class="venue-name" style="font-style:italic">${sp.zone}</span></div>`;
+        html += `<div class="sessions-col">`;
+        html += `<div class="session-block">`;
+        html += `<div class="session-time">${sess.t}</div>`;
+        html += `<div class="session-events">${sess.e}</div>`;
+        html += `</div>`;
+        html += `</div>`;
+        html += `<button class="add-btn${saved ? ' saved' : ''}" onclick="toggleSession('${key}','${dayIdx}','${ev.sport}','${sessIdx}')">${saved ? '✓ Added' : '+ Add'}</button>`;
+        html += `</div>`;
+      });
+    });
+
+    html += `</div>`;
+  });
+
+  if (!anyDay) {
+    html = `<div class="empty-state">
+      <div style="font-size:32px;margin-bottom:12px;">☝</div>
+      <div style="font-weight:500;color:var(--text);margin-bottom:6px;">Select sports above to build your schedule</div>
+      <div>Click individual sport pills, or use <strong>Select all</strong> to load every event.</div>
+    </div>`;
+  }
+
+  out.innerHTML = html;
+}
+
+function toggleSession(key, dayIdx, sportId, sessIdx) {
+  const day = SCHEDULE[parseInt(dayIdx)];
+  const ev = day.events.find(e => e.sport === sportId);
+  if (!ev) return;
+  const sess = ev.sessions[parseInt(sessIdx)];
+  const sp = sportById(sportId);
+
+  if (mySchedule.has(key)) {
+    mySchedule.delete(key);
+  } else {
+    mySchedule.set(key, {
+      key, dayIdx: parseInt(dayIdx), sportId, sessIdx: parseInt(sessIdx),
+      date: day.date, dayLabel: day.day,
+      time: sess.t, events: sess.e,
+      sportLabel: sp ? sp.label : sportId,
+      venue: sp ? sp.venue : '',
+      zone: sp ? sp.zone : '',
+      cls: sp ? sp.cls : '',
+    });
+  }
+
+  // Update just the button without re-rendering everything
+  const btn = document.querySelector(`#row-${key} .add-btn`);
+  if (btn) {
+    const saved = mySchedule.has(key);
+    btn.textContent = saved ? '✓ Added' : '+ Add';
+    btn.classList.toggle('saved', saved);
+  }
+
+  updateMyTabLabel();
+  if (G('tab-myschedule').classList.contains('active')) renderMySchedule();
+}
+
+function removeSession(key) {
+  mySchedule.delete(key);
+  updateMyTabLabel();
+  renderMySchedule();
+  // Also update the add button in schedule builder if visible
+  const btn = document.querySelector(`#row-${key} .add-btn`);
+  if (btn) { btn.textContent = '+ Add'; btn.classList.remove('saved'); }
+}
+
+function clearMySchedule() {
+  mySchedule.forEach((_, key) => {
+    const btn = document.querySelector(`#row-${key} .add-btn`);
+    if (btn) { btn.textContent = '+ Add'; btn.classList.remove('saved'); }
+  });
+  mySchedule.clear();
+  updateMyTabLabel();
+  renderMySchedule();
+}
+
+function updateMyTabLabel() {
+  const btn = G('my-tab-btn');
+  if (!btn) return;
+  const n = mySchedule.size;
+  btn.innerHTML = n > 0
+    ? `My schedule <span class="tab-count">${n}</span>`
+    : 'My schedule';
+}
+
+function renderMySchedule() {
+  const out = G('myschedule-output');
+  if (!out) return;
+
+  if (mySchedule.size === 0) {
+    out.innerHTML = `<div class="empty-state" style="padding:3rem 1rem">
+      <div style="font-size:32px;margin-bottom:12px;">📋</div>
+      <div style="font-weight:500;color:var(--text);margin-bottom:6px;">Your schedule is empty</div>
+      <div>Go to <strong>Schedule builder</strong>, filter by sport, then click <strong>+ Add</strong> on any session.</div>
+    </div>`;
+    return;
+  }
+
+  // Group by day
+  const byDay = new Map();
+  mySchedule.forEach(item => {
+    const dk = item.dayIdx;
+    if (!byDay.has(dk)) byDay.set(dk, []);
+    byDay.get(dk).push(item);
+  });
+
+  // Sort by day index
+  const sortedDays = [...byDay.entries()].sort((a, b) => a[0] - b[0]);
+
+  // Unique sport count and days count
+  const uniqueSports = new Set([...mySchedule.values()].map(i => i.sportId));
+  const uniqueDays = sortedDays.length;
+  const totalSessions = mySchedule.size;
+
+  let html = '';
+
+  // Summary bar
+  html += `<div class="my-sched-header">
+    <div>
+      <div class="my-sched-title">My schedule</div>
+      <div class="my-sched-meta">${totalSessions} session${totalSessions !== 1 ? 's' : ''} · ${uniqueDays} day${uniqueDays !== 1 ? 's' : ''} · ${uniqueSports.size} sport${uniqueSports.size !== 1 ? 's' : ''}</div>
+    </div>
+    <button class="my-clear-btn" onclick="clearMySchedule()">Clear all</button>
+  </div>`;
+
+  html += `<div class="sched-summary">
+    <div class="summ-item"><span class="summ-val">${totalSessions}</span><span class="summ-lbl">Sessions</span></div>
+    <div class="summ-item"><span class="summ-val">${uniqueDays}</span><span class="summ-lbl">Days</span></div>
+    <div class="summ-item"><span class="summ-val">${uniqueSports.size}</span><span class="summ-lbl">Sports</span></div>
+  </div>`;
+
+  html += `<div class="schedule-wrap" style="padding-top:0">`;
+
+  sortedDays.forEach(([dayIdx, items]) => {
+    const firstItem = items[0];
+    items.sort((a, b) => a.sessIdx - b.sessIdx);
+
+    html += `<div class="day-block">`;
+    html += `<div class="day-hdr"><span class="day-name">${firstItem.date}</span><span class="day-meta">${firstItem.dayLabel}</span></div>`;
+
+    items.forEach(item => {
+      html += `<div class="my-sport-row">`;
+      html += `<div class="sport-label-col"><span class="sport-badge ${item.cls}">${item.sportLabel}</span><span class="venue-name">${item.venue}</span><span class="venue-name" style="font-style:italic">${item.zone}</span></div>`;
+      html += `<div class="sessions-col">`;
+      html += `<div class="session-block">`;
+      html += `<div class="session-time">${item.time}</div>`;
+      html += `<div class="session-events">${item.events}</div>`;
+      html += `</div></div>`;
+      html += `<button class="remove-btn" onclick="removeSession('${item.key}')">Remove</button>`;
+      html += `</div>`;
+    });
+
+    html += `</div>`;
+  });
+
+  html += `</div>`;
+  out.innerHTML = html;
+}
+
+function switchTab(name) {
+  const tabs = ['schedule', 'myschedule', 'picks', 'logistics'];
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', tabs[i] === name);
+  });
+  tabs.forEach(t => {
+    const el = G(`tab-${t}`);
+    if (el) el.classList.toggle('active', t === name);
+  });
+  if (name === 'myschedule') renderMySchedule();
+}
+
+let tixCount = 6;
+
+function setTix(n) {
+  tixCount = n;
+  [4,5,6].forEach(v => {
+    const b = G('tix-' + v);
+    if (!b) return;
+    b.classList.toggle('active-tix', v === n);
+  });
+  renderSituationBrief();
+  renderMathCard();
+  renderScenarios();
+}
+
+function renderSituationBrief() {
+  const el = G('situation-brief');
+  if (!el) return;
+  const n = tixCount;
+  const mPer = Math.floor(12 / n);   // events per account
+  const spare = 12 - (mPer * n);     // leftover tickets per account
+  const totalEvents = mPer * 3;      // 3 buyers
+  const who = n === 4 ? 'Victoria, Maddie, Harry, and Dad — 4 people (Andrea sitting this one out)'
+            : n === 5 ? 'Victoria, Maddie, Harry, Dad, and Andrea — 5 people (Andrea is IN!)'
+            :           'Victoria, Maddie, Harry, Dad, Andrea, and one more — or everyone buying 6 for breathing room';
+  el.innerHTML = `<strong>The Bergeron family — ${n} tickets per event · 3 buyers · 36-ticket ceiling.</strong><br>
+    ${who}.<br><br>
+    <strong>Maddie + Dad:</strong> April 12 slot · <strong>Harry:</strong> April 14 slot (Day 5 of Drop 1 — he shops after Maddie and Dad, so assign him gap-filling or new events, not duplicates).<br><br>
+    At ${n} tickets/session: each account covers <strong>${mPer} full event${mPer!==1?'s':''}${spare > 0 ? ` + ${spare} spare` : ''}</strong>. Three accounts combined = <strong>up to ${totalEvents} full-group events</strong>.`;
+}
+
+function renderMathCard() {
+  const el = G('math-card');
+  const hdr = G('math-hdr');
+  if (!el || !hdr) return;
+  const n = tixCount;
+  const mPer = Math.floor(12 / n);
+  const spare = 12 - (mPer * n);
+  hdr.textContent = `The math: ${n} tickets per event, 3 buyers`;
+  const harryNote = `Harry (Apr 14 — Day 5): <strong>${mPer} full event${mPer!==1?'s':''}${spare>0?' + '+spare+' spare ticket'+(spare!==1?'s':''):''}</strong> — he shops after Maddie and Dad are done, so assign him gap-fill sessions or brand-new events. Don't duplicate.`;
+  el.innerHTML = `<strong>${n} tickets per session. Each of the 3 accounts capped at 12.</strong><br><br>
+    Maddie (Apr 12): <strong>${mPer} full event${mPer!==1?'s':''}${spare>0?' + '+spare+' spare ticket'+(spare!==1?'s':''):''}</strong>.<br>
+    Dad (Apr 12): same window as Maddie — <strong>${mPer} full event${mPer!==1?'s':''}${spare>0?' + '+spare+' spare':''}</strong>.<br>
+    ${harryNote}<br><br>
+    <strong>3-account ceiling: ${mPer * 3} full-group events${spare>0?', plus '+(spare*3)+' leftover tickets total for subgroup or partial events':''}</strong>.<br><br>
+    <strong>Two-phase buying plan:</strong> Phase 1 — Maddie + Dad buy simultaneously at 9:55 AM Apr 12, each with their pre-assigned session list. Phase 2 — Harry opens Apr 14 with a list built from what they actually got, filling gaps or adding new events. Write it all down before Apr 12.`;
+}
+
+function sc(title, body) {
+  return `<div class="strategy-card"><strong>${title}</strong><br><br>${body}</div>`;
+}
+
+function renderScenarios() {
+  const el = G('scenarios-output');
+  if (!el) return;
+  const n = tixCount;
+  const mPer = Math.floor(12 / n);
+  const spare = 12 - (mPer * n);
+  const totalEvents = mPer * 3;
+  let html = '';
+
+  if (n === 4) {
+    // 3 events per account × 3 buyers = 9 possible. Harry = gap-filler / expander.
+    html += sc('Scenario 1 — 3 events together · 12 tickets · Maddie only',
+      'Maddie buys 3 × 4 = 12. Dad and Harry hold their accounts for future drops or backup. The original lean plan — clean, low stress.<br><br><strong>Best days: Jul 22–24.</strong> Athletics evening (Coliseum) · Gymnastics apparatus finals 2 PM → Swimming finals 6 PM. All 4 together.');
+    html += sc('Scenario 2 — 4 events together · 16 tickets · Maddie + Dad',
+      'Maddie: 2 × 4 = 8. Dad: 2 × 4 = 8. Harry holds his account. All family attends all 4 events.<br><br>4th event: <strong>Beach Volleyball QF/SF</strong> (Jul 25–27, Alamitos Beach) or <strong>Basketball QF</strong> at Intuit Dome (Jul 24–25).');
+    html += sc('Scenario 3 — 6 events together · 24 tickets · Maddie + Dad · Harry fills gaps',
+      'Maddie: 3 × 4 = 12. Dad: 3 × 4 = 12. Harry watches what they got on Apr 12 and either fills any missed sessions or adds 3 new events on Apr 14.<br><br>Harry&#39;s best adds: <strong>Beach Volleyball</strong> (Alamitos Beach) · <strong>Basketball</strong> (Intuit Dome) · <strong>Diving</strong> (Rose Bowl Aquatics) — all Tier 2/3 that will still have inventory on Day 5.');
+    html += sc('Scenario 4 — 7–9 events · all 3 accounts · max stretch',
+      'Maddie: 3 × 4 = 12. Dad: 3 × 4 = 12. Harry: 3 × 4 = 12 = <strong>36 tickets, up to 9 events</strong>. Some events overlap (full family), others are subgroup splits across the trip dates.<br><br>Realistic structure: 3 full-family anchor events (Jul 22–24) + Harry adds 3 extra events the family can attend in smaller groups across Jul 14–21 and Jul 25–30. Spans the whole Games.');
+  } else if (n === 5) {
+    // 2 events per account × 3 buyers = 6 possible, with 6 spare tickets total
+    html += sc('Scenario A — 3 events together · 15 tickets · Maddie 2 + Dad 1',
+      'Maddie: 2 × 5 = 10. Dad: 1 × 5 = 5. Harry holds his account. 9 spare tickets remain.<br><br><strong>Core 3:</strong> Athletics evening → Gymnastics apparatus finals → Swimming finals, Jul 22–24. All 5 together.');
+    html += sc('Scenario B — 4 events together · 20 tickets · Maddie 2 + Dad 2',
+      'Maddie: 2 × 5 = 10. Dad: 2 × 5 = 10. Harry holds. No spare tickets — both early accounts spent on 4 full-family events.<br><br>4th event: <strong>Beach Volleyball QF/SF</strong> (Jul 25–27) or <strong>Basketball QF</strong> (Jul 24–25).');
+    html += sc('Scenario C — 5 events · Maddie + Dad full · Harry adds 2 · 30 tickets',
+      'Maddie: 2 × 5 = 10. Dad: 2 × 5 = 10. Harry: 2 × 5 = 10. All 5 attend all 5 events together — or Harry buys 2 different events for subgroup splits.<br><br>Harry&#39;s best adds: <strong>Diving</strong> · <strong>Rugby Sevens</strong> · <strong>Boxing Finals</strong> — events with more Day-5 availability.');
+    html += sc('Scenario D — 6 events · all 3 accounts · 30 tickets + 6 spare',
+      'Maddie: 2 × 5 = 10 + 2 spare. Dad: 2 × 5 = 10 + 2 spare. Harry: 2 × 5 = 10 + 2 spare. 6 spare tickets across accounts cover 1–2 additional subgroup side events.<br><br>Total: 6 main events + 1–2 mini side trips for pairs = richest possible Olympic experience across the full trip.');
+  } else {
+    // n === 6: 2 events per account × 3 buyers = 6 possible
+    html += sc('Scenario A — 2 events together · 12 tickets · Maddie only',
+      'Maddie buys 2 × 6 = 12. Dad and Harry hold. Simple and clean — 2 big events, everyone together.<br><br>Best pairing: <strong>Athletics evening</strong> (Jul 22–24) + <strong>Swimming finals</strong> (Jul 23). Both preferred zones, both medal-packed.');
+    html += sc('Scenario B — 3 events together · 18 tickets · Maddie + Dad ★ Sweet spot',
+      'Maddie: 1 × 6 = 6. Dad: 2 × 6 = 12 — or flip it. Harry holds his account.<br><br><strong>Athletics + Gymnastics apparatus finals + Swimming finals across Jul 22–24.</strong> The original plan. Three iconic venues, everyone together, 6 spare tickets in reserve. <strong>This is the sweet spot at 6 tickets.</strong>');
+    html += sc('Scenario C — 4 events together · 24 tickets · Maddie + Dad full · Harry gap-fills',
+      'Maddie: 2 × 6 = 12. Dad: 2 × 6 = 12. Harry watches what they got on Apr 12, then on Apr 14 adds a 4th (or 5th) event the family missed or wants more of.<br><br>Harry&#39;s Day-5 best adds: <strong>Beach Volleyball QF/SF</strong> (Jul 25–27, 6 tickets) · <strong>Basketball QF</strong> (Jul 24–25, Intuit Dome) — both Tier 2, should still have availability.');
+    html += sc('Scenario D — 5–6 events · all 3 accounts · up to 36 tickets ★ Dad&#39;s pick extended',
+      'Maddie: 2 × 6 = 12. Dad: 2 × 6 = 12. Harry: 2 × 6 = 12 = <strong>36 tickets, 6 events</strong>. Everyone attends everything, or events split across the family for the full-trip experience.<br><br>Suggested structure: 3 core events as a full family (Jul 22–24) + Harry adds 2–3 more across the rest of the trip — <strong>Beach Volleyball, Basketball, and/or Diving</strong>. <span style="color:var(--usa-red);font-weight:500">Three selected buyers is a genuinely rare situation. This scenario is absolutely on the table.</span>');
+  }
+
+  el.innerHTML = html;
+}
+
+renderPills();
+renderSchedule();
+renderSituationBrief();
+renderMathCard();
+renderScenarios();
+</script>
